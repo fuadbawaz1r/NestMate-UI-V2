@@ -1,0 +1,21 @@
+﻿{% load nestmate_extras %}
+{% if error %}
+    <div class="rounded-2xl bg-rose-50 border border-rose-200 p-5 text-sm text-rose-900 font-semibold">
+        {% bi_text error %}
+    </div>
+{% else %}
+    <div class="rounded-2xl border border-dashed border-stone-300 bg-white/70 p-6 text-center flex flex-col items-center justify-center gap-2 min-h-[140px]">
+        {% if is_like %}
+            <span class="px-2.5 py-0.5 rounded-md bg-ui-tint text-ui-bronze text-xs font-bold">{% bi "Like Terkirim" "Like Sent" %}</span>
+            <p class="text-sm font-medium text-stone-700">
+                {% bi "Kamu menyukai" "You liked" %} <strong class="text-ink">{{ candidate.masked_name }}</strong>. {% bi "Identitas lengkap terbuka jika ia membalas Like." "Full identity unlocks once they like you back." %}
+            </p>
+        {% else %}
+            <span class="px-2.5 py-0.5 rounded-md bg-stone-200 text-stone-700 text-xs font-bold">{% bi "Dilewati" "Passed" %}</span>
+            <p class="text-sm text-stone-500">{% bi "Kandidat disembunyikan dari feed rekomendasimu." "Candidate hidden from your recommendation feed." %}</p>
+        {% endif %}
+        {% if remaining_count == 0 %}
+            <a href="{% url 'feed' %}" class="mt-1 text-xs font-bold text-ink underline decoration-ui-yellow decoration-2">{% bi "Muat ulang feed" "Reload feed" %}</a>
+        {% endif %}
+    </div>
+{% endif %}

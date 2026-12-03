@@ -1,0 +1,349 @@
+{% extends 'base.html' %}
+{% load static nestmate_extras %}
+
+{% block title %}{% bi "Survey Gaya Hidup" "Lifestyle Survey" %} — NestMate UI{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-ui-bronze">{% bi "Preferensi Roommate" "Roommate Preferences" %}</p>
+            <h1 class="text-2xl font-extrabold text-ink tracking-[-0.02em] mt-0.5">{% bi "Survey Gaya Hidup & Kamar" "Lifestyle & Room Survey" %}</h1>
+            <p class="text-sm text-stone-500 mt-0.5">{% bi "4 langkah singkat agar rekomendasi teman sekamar benar-benar relevan." "4 quick steps so your roommate recommendations truly fit." %}</p>
+        </div>
+        {% if active_pair %}
+            <a href="{% url 'pair_detail' active_pair.id %}" class="px-4 py-2 rounded-xl bg-ink text-white text-xs font-bold hover:bg-stone-800 transition">
+                {% bi "Lihat Pasangan Aktif" "View Active Pair" %} &rarr;
+            </a>
+        {% endif %}
+    </div>
+
+    {% if not can_edit %}
+        <div class="rounded-xl bg-ui-tint border border-amber-300/80 p-4 text-sm text-ink">
+            {% bi "Kamu sedang memiliki pasangan aktif. Preferensi dikunci sampai pasangan dibatalkan atau selesai." "You currently have an active pair. Preferences are locked until the pair is cancelled or completed." %}
+        </div>
+    {% endif %}
+
+    {% if form.errors %}
+        <div class="rounded-xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-900 space-y-1">
+            <p class="font-bold">{% bi "Periksa kembali beberapa isian yang belum lengkap:" "Please review the following incomplete fields:" %}</p>
+            <ul class="list-disc list-inside text-xs">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li><strong>{{ field.label }}:</strong> {% bi_text error %}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post" id="survey-wizard-form" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
+        {% csrf_token %}
+
+        <!-- Stepper Header -->
+        <div class="space-y-3">
+            <div class="grid grid-cols-4 gap-2 text-[11px] font-bold text-center">
+                <button type="button" data-step-btn="1" class="step-pill py-2 px-1 rounded-lg bg-ink text-white transition">{% bi "1. Profil" "1. Profile" %}</button>
+                <button type="button" data-step-btn="2" class="step-pill py-2 px-1 rounded-lg bg-stone-100 text-stone-500 transition">{% bi "2. Kamar" "2. Room" %}</button>
+                <button type="button" data-step-btn="3" class="step-pill py-2 px-1 rounded-lg bg-stone-100 text-stone-500 transition">{% bi "3. Kebiasaan" "3. Habits" %}</button>
+                <button type="button" data-step-btn="4" class="step-pill py-2 px-1 rounded-lg bg-stone-100 text-stone-500 transition">{% bi "4. Minat" "4. Interests" %}</button>
+            </div>
+            <div class="w-full h-1 bg-stone-100 rounded-full overflow-hidden">
+                <div id="wizard-progress" class="h-full bg-ui-yellow transition-all duration-300" style="width: 25%"></div>
+            </div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="wizard-step space-y-5" data-step="1">
+            <div>
+                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 1 — Identitas Mahasiswa" "Step 1 — Student Identity" %}</h2>
+                <p class="text-xs text-stone-500 mt-0.5">{% bi "Gender & NPM wajib diisi sebelum masuk ke feed matching." "Gender & NPM are required before entering the matching feed." %}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1.5">NPM *</label>
+                    <input type="text" name="npm" value="{{ form.npm.value|default:'' }}" required
+                           {% if not can_edit %}disabled{% endif %}
+                           placeholder="2406123456"
+                           class="w-full rounded-xl border border-stone-300 bg-canvas/40 px-3.5 py-2.5 text-sm tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-yellow focus:border-ink disabled:bg-stone-100">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1.5">{% bi "Nama Panggilan" "Nickname" %}</label>
+                    <input type="text" name="nickname" value="{{ form.nickname.value|default:'' }}"
+                           {% if not can_edit %}disabled{% endif %}
+                           placeholder="Rafli"
+                           class="w-full rounded-xl border border-stone-300 bg-canvas/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-yellow focus:border-ink disabled:bg-stone-100">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-stone-700 mb-2">{% bi "Jenis Kelamin" "Gender" %} * <span class="font-normal text-stone-400">({% bi "matching hanya sesama gender" "same-gender matching only" %})</span></label>
+                <div class="grid grid-cols-2 gap-3">
+                    {% for val, label in form.gender.field.choices %}
+                        <label class="cursor-pointer">
+                            <input type="radio" name="gender" value="{{ val }}"
+                                   {% if form.gender.value == val %}checked{% endif %}
+                                   {% if not can_edit %}disabled{% endif %}
+                                   class="peer sr-only">
+                            <div class="p-4 rounded-xl border border-stone-200 peer-checked:border-ink peer-checked:bg-ui-tint/70 text-center transition hover:border-stone-400">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-stone-400 block mb-0.5">{{ val }}</span>
+                                <span class="text-sm font-extrabold text-ink">{% if val == 'M' %}{% bi "Laki-laki" "Male" %}{% else %}{% bi "Perempuan" "Female" %}{% endif %}</span>
+                            </div>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1.5">{% bi "Fakultas" "Faculty" %} *</label>
+                    <select name="faculty" {% if not can_edit %}disabled{% endif %}
+                            class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-ui-yellow focus:border-ink disabled:bg-stone-100">
+                        {% for val, label in form.faculty.field.choices %}
+                            <option value="{{ val }}" {% if form.faculty.value == val %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1.5">{% bi "Angkatan" "Cohort Year" %} *</label>
+                    <input type="number" name="angkatan" min="2018" max="2030"
+                           value="{{ form.angkatan.value|default:'2025' }}" required
+                           {% if not can_edit %}disabled{% endif %}
+                           class="w-full rounded-xl border border-stone-300 bg-canvas/40 px-3.5 py-2.5 text-sm tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-yellow focus:border-ink disabled:bg-stone-100">
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button type="button" onclick="goStep(2)"
+                        class="px-5 py-2.5 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800 transition">
+                    {% bi "Lanjut: Kamar & Budget" "Next: Room & Budget" %} &rarr;
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="wizard-step hidden space-y-5" data-step="2">
+            <div>
+                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 2 — Budget & Kategori Kamar" "Step 2 — Budget & Room Categories" %}</h2>
+                <p class="text-xs text-stone-500 mt-0.5">{% bi "Pilih tipe kamar yang kamu terima. Harga per orang per bulan." "Select the room types you accept. Price is per person per month." %}</p>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-stone-700 mb-2">{% bi "Budget Maksimal per Bulan (Rp)" "Maximum Monthly Budget (IDR)" %}</label>
+                <div class="flex flex-wrap gap-2 mb-2.5">
+                    <button type="button" onclick="setBudget(500000)" class="px-3 py-1.5 rounded-lg border border-stone-200 bg-canvas hover:border-ink text-xs font-bold text-stone-700 tabular-nums transition">Rp 500 rb</button>
+                    <button type="button" onclick="setBudget(650000)" class="px-3 py-1.5 rounded-lg border border-stone-200 bg-canvas hover:border-ink text-xs font-bold text-stone-700 tabular-nums transition">Rp 650 rb</button>
+                    <button type="button" onclick="setBudget(1000000)" class="px-3 py-1.5 rounded-lg border border-stone-200 bg-canvas hover:border-ink text-xs font-bold text-stone-700 tabular-nums transition">Rp 1 jt</button>
+                    <button type="button" onclick="setBudget(1500000)" class="px-3 py-1.5 rounded-lg border border-stone-200 bg-canvas hover:border-ink text-xs font-bold text-stone-700 tabular-nums transition">Rp 1,5 jt</button>
+                </div>
+                <input type="number" id="budget_max_input" name="budget_max" step="50000" min="300000" max="5000000"
+                       value="{{ form.budget_max.value|default:'650000' }}"
+                       {% if not can_edit %}disabled{% endif %}
+                       class="w-full rounded-xl border border-stone-300 bg-canvas/40 px-3.5 py-2.5 text-sm tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-yellow focus:border-ink disabled:bg-stone-100">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-stone-700 mb-2">{% bi "Kategori Kamar yang Diterima" "Acceptable Room Categories" %} *</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {% for rt in room_types %}
+                        <label class="overflow-hidden rounded-xl border border-stone-200 hover:border-ink cursor-pointer transition bg-white flex flex-col">
+                            {% if rt.image_static_path %}
+                                <div class="relative h-32 bg-stone-100 overflow-hidden">
+                                    <img src="{% static rt.image_static_path %}" alt="{{ rt.name }}"
+                                         class="w-full h-full object-cover">
+                                    <span class="absolute top-2.5 left-2.5 text-[10px] font-bold px-2 py-0.5 rounded-md {% if rt.has_ac %}bg-ink/85 text-ui-yellow{% else %}bg-white/90 text-ink{% endif %}">
+                                        {% if rt.has_ac %}AC{% else %}Non-AC{% endif %}
+                                    </span>
+                                </div>
+                            {% endif %}
+                            <div class="flex items-start gap-3 p-3.5">
+                                <input type="checkbox" name="acceptable_types" value="{{ rt.id }}"
+                                       {% if rt.id|stringformat:"s" in form.acceptable_types.value|default:'' or rt in profile.acceptable_types.all and not form.is_bound %}checked{% endif %}
+                                       {% if not can_edit %}disabled{% endif %}
+                                       class="mt-1 w-4 h-4 accent-ink rounded">
+                                <div class="text-xs leading-snug">
+                                    <div class="font-extrabold text-ink text-sm">{{ rt.name }}</div>
+                                    <div class="text-ui-bronze font-bold tabular-nums">{{ rt.price|rupiah }}/{% bi "bln" "mo" %}</div>
+                                    <div class="text-stone-500 mt-0.5">{{ rt.size_note|bi_size:lang }} &middot; {% bi "Sisa" "Left" %} {{ rt.remaining_rooms }}</div>
+                                </div>
+                            </div>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="flex justify-between pt-2">
+                <button type="button" onclick="goStep(1)" class="px-5 py-2.5 rounded-xl border border-stone-300 text-stone-700 font-bold text-sm hover:bg-stone-50">
+                    &larr; {% bi "Kembali" "Back" %}
+                </button>
+                <button type="button" onclick="goStep(3)" class="px-5 py-2.5 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800">
+                    {% bi "Lanjut: Gaya Hidup" "Next: Lifestyle" %} &rarr;
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="wizard-step hidden space-y-5" data-step="3">
+            <div>
+                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 3 — Gaya Hidup Sehari-hari" "Step 3 — Daily Lifestyle" %}</h2>
+                <p class="text-xs text-stone-500 mt-0.5">{% bi "Pilih skala yang paling menggambarkan kebiasaanmu di kamar." "Pick the scale that best reflects your room habits." %}</p>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-stone-700 mb-2">{% bi "Kebiasaan Jam Tidur" "Sleep Schedule" %}</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {% for val, label in form.sleep_schedule.field.choices %}
+                        <label class="cursor-pointer">
+                            <input type="radio" name="sleep_schedule" value="{{ val }}"
+                                   {% if form.sleep_schedule.value == val %}checked{% endif %}
+                                   {% if not can_edit %}disabled{% endif %}
+                                   class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border border-stone-200 peer-checked:border-ink peer-checked:bg-ui-tint/70 text-center transition hover:border-stone-400 h-full flex flex-col justify-center gap-1">
+                                <span class="text-[10px] font-extrabold uppercase tracking-[0.08em] text-stone-400">{% if val == 'early' %}{% bi "Pagi" "Early" %}{% elif val == 'night' %}{% bi "Malam" "Night" %}{% else %}{% bi "Adaptif" "Adaptive" %}{% endif %}</span>
+                                <span class="text-xs font-extrabold text-ink">{{ val|sleep_label:lang }}</span>
+                            </div>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-stone-700 mb-2">{% bi "Standar Kebersihan Kamar (1 = Santai, 5 = Sangat Rapi)" "Cleanliness Standard (1 = Relaxed, 5 = Very Neat)" %}</label>
+                <div class="grid grid-cols-5 gap-2">
+                    {% for val, label in form.cleanliness.field.choices %}
+                        <label class="cursor-pointer">
+                            <input type="radio" name="cleanliness" value="{{ val }}"
+                                   {% if form.cleanliness.value|stringformat:"s" == val|stringformat:"s" %}checked{% endif %}
+                                   {% if not can_edit %}disabled{% endif %}
+                                   class="peer sr-only">
+                            <div class="py-3 px-2 rounded-xl border border-stone-200 peer-checked:border-ink peer-checked:bg-ui-tint/70 text-center transition hover:border-stone-400">
+                                <span class="font-extrabold text-base text-ink tabular-nums block">{{ val }}</span>
+                                <span class="text-[10px] text-stone-500">{% if val == 1 %}{% bi "Santai" "Relaxed" %}{% elif val == 3 %}{% bi "Sedang" "Moderate" %}{% elif val == 5 %}{% bi "Rapi" "Neat" %}{% else %}&nbsp;{% endif %}</span>
+                            </div>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-stone-700 mb-2">{% bi "Toleransi Kebisingan (1 = Butuh Tenang, 5 = Bebas Ramai)" "Noise Tolerance (1 = Quiet, 5 = Loud OK)" %}</label>
+                <div class="grid grid-cols-5 gap-2">
+                    {% for val, label in form.noise_tolerance.field.choices %}
+                        <label class="cursor-pointer">
+                            <input type="radio" name="noise_tolerance" value="{{ val }}"
+                                   {% if form.noise_tolerance.value|stringformat:"s" == val|stringformat:"s" %}checked{% endif %}
+                                   {% if not can_edit %}disabled{% endif %}
+                                   class="peer sr-only">
+                            <div class="py-3 px-2 rounded-xl border border-stone-200 peer-checked:border-ink peer-checked:bg-ui-tint/70 text-center transition hover:border-stone-400">
+                                <span class="font-extrabold text-base text-ink tabular-nums block">{{ val }}</span>
+                                <span class="text-[10px] text-stone-500">{% if val == 1 %}{% bi "Hening" "Quiet" %}{% elif val == 3 %}{% bi "Normal" "Normal" %}{% elif val == 5 %}{% bi "Ramai" "Lively" %}{% else %}&nbsp;{% endif %}</span>
+                            </div>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-stone-700 mb-2">{% bi "Frekuensi Menerima Tamu (1 = Jarang, 5 = Sering)" "Guest Frequency (1 = Rare, 5 = Frequent)" %}</label>
+                <div class="grid grid-cols-5 gap-2">
+                    {% for val, label in form.guest_frequency.field.choices %}
+                        <label class="cursor-pointer">
+                            <input type="radio" name="guest_frequency" value="{{ val }}"
+                                   {% if form.guest_frequency.value|stringformat:"s" == val|stringformat:"s" %}checked{% endif %}
+                                   {% if not can_edit %}disabled{% endif %}
+                                   class="peer sr-only">
+                            <div class="py-3 px-2 rounded-xl border border-stone-200 peer-checked:border-ink peer-checked:bg-ui-tint/70 text-center transition hover:border-stone-400">
+                                <span class="font-extrabold text-base text-ink tabular-nums block">{{ val }}</span>
+                                <span class="text-[10px] text-stone-500">{% if val == 1 %}{% bi "Jarang" "Rare" %}{% elif val == 3 %}{% bi "Kadang" "Sometimes" %}{% elif val == 5 %}{% bi "Sering" "Often" %}{% else %}&nbsp;{% endif %}</span>
+                            </div>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="flex justify-between pt-2">
+                <button type="button" onclick="goStep(2)" class="px-5 py-2.5 rounded-xl border border-stone-300 text-stone-700 font-bold text-sm hover:bg-stone-50">
+                    &larr; {% bi "Kembali" "Back" %}
+                </button>
+                <button type="button" onclick="goStep(4)" class="px-5 py-2.5 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800">
+                    {% bi "Lanjut: Minat & Hobi" "Next: Interests" %} &rarr;
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="wizard-step hidden space-y-5" data-step="4">
+            <div>
+                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 4 — Minat & Hobi" "Step 4 — Interests & Hobbies" %}</h2>
+                <p class="text-xs text-stone-500 mt-0.5">{% bi "Pilih topik yang kamu sukai untuk melengkapi skor kompatibilitas." "Select topics you enjoy to enrich your compatibility score." %}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+                {% for val, label in form.preset_interests.field.choices %}
+                    <label class="cursor-pointer">
+                        <input type="checkbox" name="preset_interests" value="{{ val }}"
+                               {% if val in form.preset_interests.value|default:'' %}checked{% endif %}
+                               {% if not can_edit %}disabled{% endif %}
+                               class="peer sr-only">
+                        <span class="inline-block px-3.5 py-2 rounded-lg border border-stone-200 bg-canvas text-xs font-bold text-stone-700 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-ui-yellow transition">
+                            {{ label }}
+                        </span>
+                    </label>
+                {% endfor %}
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5">{% bi "Minat Tambahan (pisahkan dengan koma)" "Additional Interests (comma-separated)" %}</label>
+                <input type="text" name="extra_interests" value="{{ form.extra_interests.value|default:'' }}"
+                       {% if not can_edit %}disabled{% endif %}
+                       placeholder="Kopi, Basket, Podcast"
+                       class="w-full rounded-xl border border-stone-300 bg-canvas/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-yellow focus:border-ink disabled:bg-stone-100">
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-100">
+                <button type="button" onclick="goStep(3)" class="px-5 py-2.5 rounded-xl border border-stone-300 text-stone-700 font-bold text-sm hover:bg-stone-50">
+                    &larr; {% bi "Kembali" "Back" %}
+                </button>
+                {% if can_edit %}
+                    <button type="submit"
+                            class="px-6 py-3 rounded-xl bg-ui-yellow text-ink font-extrabold text-sm hover:bg-ui-hover transition">
+                        {% bi "Simpan Survey & Lihat Rekomendasi" "Save Survey & View Recommendations" %}
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    let currentStep = 1;
+    function goStep(step) {
+        currentStep = step;
+        document.querySelectorAll('.wizard-step').forEach((el) => {
+            el.classList.toggle('hidden', Number(el.dataset.step) !== step);
+        });
+        document.querySelectorAll('.step-pill').forEach((btn) => {
+            const active = Number(btn.dataset.stepBtn) === step;
+            btn.classList.toggle('bg-ink', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('bg-stone-100', !active);
+            btn.classList.toggle('text-stone-500', !active);
+        });
+        document.getElementById('wizard-progress').style.width = `${step * 25}%`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function setBudget(amount) {
+        const input = document.getElementById('budget_max_input');
+        if (input && !input.disabled) input.value = amount;
+    }
+    document.querySelectorAll('.step-pill').forEach((btn) => {
+        btn.addEventListener('click', () => goStep(Number(btn.dataset.stepBtn)));
+    });
+    {% if form.errors %}
+        {% if form.acceptable_types.errors or form.budget_max.errors %}
+            goStep(2);
+        {% endif %}
+    {% endif %}
+</script>
+{% endblock %}

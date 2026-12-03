@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static nestmate_extras %}
+
+{% block title %}{% bi "Manajemen Tipe Kamar" "Manage Room Types" %} — NestMate UI{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div>
+        <a href="{% url 'admin_dashboard' %}" class="text-xs font-bold text-stone-500 hover:text-ink">&larr; {% bi "Kembali ke Dashboard" "Back to Dashboard" %}</a>
+        <h1 class="text-2xl font-extrabold text-ink tracking-[-0.02em] mt-1">{% bi "Manajemen Kategori & Kuota Kamar" "Manage Room Categories & Quotas" %}</h1>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% for rt in room_types %}
+            <form method="post" class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                {% csrf_token %}
+                <input type="hidden" name="room_type_id" value="{{ rt.id }}">
+                {% if rt.image_static_path %}
+                    <img src="{% static rt.image_static_path %}" alt="{{ rt.name }}"
+                         class="w-full h-40 object-cover border-b border-stone-100">
+                {% endif %}
+                <div class="p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-extrabold text-ink text-lg">{{ rt.name }}</h2>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-stone-100 text-ink tabular-nums">Fill: {{ rt.fill_rate }}%</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <label class="block font-bold text-stone-600 mb-1">{% bi "Nama Kategori" "Category Name" %}</label>
+                            <input type="text" name="name" value="{{ rt.name }}" class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-stone-600 mb-1">{% bi "Harga / Bln (Rp)" "Price / Mo (IDR)" %}</label>
+                            <input type="number" name="price" value="{{ rt.price }}" class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5 tabular-nums">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-stone-600 mb-1">{% bi "Total Kamar" "Total Rooms" %}</label>
+                            <input type="number" name="total_rooms" min="0" value="{{ rt.total_rooms }}" class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5 tabular-nums">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-stone-600 mb-1">{% bi "Sisa Kamar" "Remaining Rooms" %}</label>
+                            <input type="number" name="remaining_rooms" min="0" value="{{ rt.remaining_rooms }}" class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5 tabular-nums">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block font-bold text-stone-600 mb-1">{% bi "Catatan Ukuran" "Size Note" %}</label>
+                            <input type="text" name="size_note" value="{{ rt.size_note }}" class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5">
+                        </div>
+                        <div class="col-span-2 flex items-center justify-between pt-2">
+                            <label class="inline-flex items-center gap-2 font-bold text-stone-700">
+                                <input type="checkbox" name="has_ac" {% if rt.has_ac %}checked{% endif %} class="accent-ink">
+                                {% bi "Memiliki AC" "Has AC" %}
+                            </label>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-ui-yellow text-ink font-extrabold text-xs hover:bg-ui-hover transition">
+                                {% bi "Simpan Perubahan" "Save Changes" %}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

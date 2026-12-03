@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static nestmate_extras %}
+
+{% block title %}NestMate UI — {% bi "Pilih Teman Sekamar Asrama UI" "UI Dorm Roommate Matching" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-12">
+    <!-- Editorial Hero -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+        <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ui-tint border border-amber-300/70 text-ui-bronze text-xs font-bold tracking-tight">
+                <span class="w-1.5 h-1.5 rounded-full bg-ui-yellow"></span>
+                {% bi "Asrama Mahasiswa Universitas Indonesia" "Universitas Indonesia Student Dormitory" %}
+            </div>
+            <h1 class="text-3xl sm:text-[44px] font-extrabold text-ink tracking-[-0.03em] leading-[1.12]">
+                {% if lang == 'en' %}
+                    Find a roommate who <span class="underline decoration-ui-yellow decoration-[5px] underline-offset-4">matches your lifestyle</span>, not random placement.
+                {% else %}
+                    Temukan teman sekamar yang <span class="underline decoration-ui-yellow decoration-[5px] underline-offset-4">cocok gaya hidupnya</span>, bukan penempatan acak.
+                {% endif %}
+            </h1>
+            <p class="text-stone-600 text-[15px] sm:text-base leading-relaxed max-w-xl">
+                {% bi "NestMate UI membantu mahasiswa asrama mencocokkan jam tidur, standar kebersihan, kebisingan, tamu, dan budget sebelum mereservasi kuota kategori kamar secara transparan." "NestMate UI helps dorm students match sleep schedules, cleanliness, noise tolerance, guest habits, and budget before transparently reserving a room category quota." %}
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="{% url 'login' %}" class="px-6 py-3 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800 transition inline-flex items-center gap-2">
+                    <span>{% bi "Masuk dengan SSO UI" "Sign In with SSO UI" %}</span>
+                    <svg class="w-4 h-4 text-ui-yellow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="{% url 'register' %}" class="px-5 py-3 rounded-xl bg-white text-ink font-bold text-sm border border-stone-300 hover:border-ink transition">
+                    {% bi "Daftar Mode Demo (@ui.ac.id)" "Register Demo Mode (@ui.ac.id)" %}
+                </a>
+            </div>
+        </div>
+
+        <!-- Structured Summary Card -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-6 space-y-5">
+            <div class="flex items-center justify-between pb-4 border-b border-stone-100">
+                <div class="flex items-center gap-2.5">
+                    <img src="{% static 'matching/logo.svg' %}" alt="NestMate UI" class="w-8 h-8 rounded-lg">
+                    <div>
+                        <p class="text-xs font-extrabold text-ink">{% bi "Alur Penempatan" "Placement Flow" %}</p>
+                        <p class="text-[11px] text-stone-500">{% bi "3 langkah sebelum check-in" "3 steps before check-in" %}</p>
+                    </div>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-stone-100 text-stone-700">{% bi "Sesama Gender" "Same Gender" %}</span>
+            </div>
+            <ol class="space-y-4">
+                <li class="flex items-start gap-3.5">
+                    <span class="w-6 h-6 rounded-md bg-ui-tint text-ui-bronze font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 tabular-nums">01</span>
+                    <div>
+                        <p class="text-sm font-bold text-ink">{% bi "Isi Survey Gaya Hidup & Budget" "Complete Lifestyle & Budget Survey" %}</p>
+                        <p class="text-xs text-stone-500 mt-0.5">{% bi "Tentukan jam tidur, kebersihan, toleransi bising, tamu, dan tipe kamar yang diterima." "Set your sleep schedule, cleanliness, noise tolerance, guest frequency, and acceptable room types." %}</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3.5">
+                    <span class="w-6 h-6 rounded-md bg-ui-tint text-ui-bronze font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 tabular-nums">02</span>
+                    <div>
+                        <p class="text-sm font-bold text-ink">{% bi "Mutual Match Berdasarkan Skor" "Score-Based Mutual Match" %}</p>
+                        <p class="text-xs text-stone-500 mt-0.5">{% bi "Identitas lengkap (nama, NPM, email) baru terbuka setelah kalian saling Like." "Full identity (name, NPM, email) is only revealed after both students Like each other." %}</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3.5">
+                    <span class="w-6 h-6 rounded-md bg-ui-tint text-ui-bronze font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 tabular-nums">03</span>
+                    <div>
+                        <p class="text-sm font-bold text-ink">{% bi "Konfirmasi Kategori & Kuota" "Confirm Room Category & Quota" %}</p>
+                        <p class="text-xs text-stone-500 mt-0.5">{% bi "Kedua pihak menyetujui tipe kamar; nomor kamar fisik ditetapkan oleh Admin Asrama." "Both roommates agree on a room type; physical room numbers are assigned by Dorm Admin." %}</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Live Room Category Availability -->
+    <section class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-ui-bronze">{% bi "Ketersediaan Kategori" "Category Availability" %}</p>
+                <h2 class="font-extrabold text-ink text-xl sm:text-2xl tracking-[-0.02em] mt-0.5">{% bi "Pilihan Tipe Kamar Asrama UI" "UI Dormitory Room Categories" %}</h2>
+            </div>
+            <p class="text-xs text-stone-500">{% bi "Harga per orang/bulan · Sisa menunjukkan jumlah kamar kosong" "Price per person/month · Remaining shows available rooms" %}</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {% for rt in room_types %}
+                <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col justify-between hover:border-stone-400 transition">
+                    {% if rt.image_static_path %}
+                        <div class="relative aspect-[4/3] bg-stone-100 overflow-hidden">
+                            <img src="{% static rt.image_static_path %}" alt="{{ rt.name }}"
+                                 class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-0.5 rounded-md backdrop-blur-sm {% if rt.has_ac %}bg-ink/85 text-ui-yellow{% else %}bg-white/90 text-ink{% endif %}">
+                                {% if rt.has_ac %}AC{% else %}Non-AC{% endif %}
+                            </span>
+                        </div>
+                    {% endif %}
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <h3 class="font-extrabold text-ink text-[15px] tracking-[-0.01em]">{{ rt.name }}</h3>
+                            <p class="text-lg font-extrabold text-ink tabular-nums mt-1">
+                                {{ rt.price|rupiah }}<span class="text-xs font-medium text-stone-500"> /{% bi "bln" "mo" %}</span>
+                            </p>
+                            <p class="text-xs text-stone-500 mt-1.5 leading-snug">{{ rt.size_note|bi_size:lang }}</p>
+                        </div>
+                        <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
+                            <span class="text-stone-500 font-medium">{% bi "Sisa kuota" "Remaining" %}</span>
+                            <span class="font-extrabold tabular-nums {% if rt.remaining_rooms > 0 %}text-emerald-700{% else %}text-rose-700{% endif %}">
+                                {{ rt.remaining_rooms }} / {{ rt.total_rooms }} {% bi "kamar" "rooms" %}
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

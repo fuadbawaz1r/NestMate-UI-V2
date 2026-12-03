@@ -1,0 +1,185 @@
+{% load static nestmate_extras %}
+{% with badge=pair.status|status_badge:lang %}
+<div id="pair-action-panel" class="bg-white rounded-2xl border border-stone-200 p-6 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-100">
+        <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.06em] text-stone-400">{% bi "Status Pasangan" "Pair Status" %}</p>
+            <div class="mt-1.5 flex items-center gap-2">
+                <span class="px-3 py-1 rounded-md text-xs font-extrabold border {{ badge.1 }}">
+                    {{ badge.0 }}
+                </span>
+                {% if pair.room_type %}
+                    <span class="text-sm font-bold text-ink">&middot; {{ pair.room_type.name }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if pair.status == 'matched' %}
+            <div class="flex items-center gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-md font-bold {% if my_agreed %}bg-emerald-50 text-emerald-800 border border-emerald-200{% else %}bg-stone-100 text-stone-500{% endif %}">
+                    {% bi "Kamu:" "You:" %} {% if my_agreed %}{% bi "Setuju" "Agreed" %}{% else %}{% bi "Belum" "Pending" %}{% endif %}
+                </span>
+                <span class="px-2.5 py-1 rounded-md font-bold {% if partner_agreed %}bg-emerald-50 text-emerald-800 border border-emerald-200{% else %}bg-stone-100 text-stone-500{% endif %}">
+                    Partner: {% if partner_agreed %}{% bi "Setuju" "Agreed" %}{% else %}{% bi "Belum" "Pending" %}{% endif %}
+                </span>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if error_msg %}
+        <div class="rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-rose-900 font-semibold">
+            {% bi_text error_msg %}
+        </div>
+    {% endif %}
+
+    {% if pair.status == 'assigned' %}
+        <div class="rounded-xl bg-ink text-white overflow-hidden">
+            {% if pair.room_type and pair.room_type.image_static_path %}
+                <img src="{% static pair.room_type.image_static_path %}" alt="{{ pair.room_type.name }}"
+                     class="w-full h-44 object-cover">
+            {% endif %}
+            <div class="p-5 text-center space-y-1.5">
+                <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-ui-yellow">{% bi "Penempatan Kamar Fisik" "Physical Room Assignment" %}</p>
+                <p class="text-3xl font-extrabold tracking-tight tabular-nums">{% bi "Kamar" "Room" %} {{ pair.room_number }}</p>
+                <p class="text-xs text-stone-300">
+                    {% bi "Kategori:" "Category:" %} <strong class="text-white">{{ pair.room_type.name }}</strong> ({{ pair.room_type.price|rupiah }}/{% bi "org/bln" "person/mo" %}).
+                    {% bi "Ikuti instruksi check-in dari Admin Asrama UI." "Follow check-in instructions from UI Dorm Admin." %}
+                </p>
+            </div>
+        </div>
+    {% elif pair.status == 'confirmed' %}
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 overflow-hidden">
+            {% if pair.room_type and pair.room_type.image_static_path %}
+                <img src="{% static pair.room_type.image_static_path %}" alt="{{ pair.room_type.name }}"
+                     class="w-full h-44 object-cover">
+            {% endif %}
+            <div class="p-5 space-y-1.5">
+                <h2 class="font-extrabold text-emerald-950 text-base">{% bi "Kuota Kamar Berhasil Direservasi" "Room Quota Reserved" %}</h2>
+                <p class="text-sm text-emerald-900">
+                    {% bi "Pasangan kalian terkunci pada kategori" "Your pair is confirmed for" %} <strong>{{ pair.room_type.name }}</strong> ({{ pair.room_type.price|rupiah }}/{% bi "org/bln" "person/mo" %}).
+                    {% bi "Admin Asrama UI akan segera menetapkan nomor kamar fisik untuk kalian." "Dorm Admin will assign your physical room number shortly." %}
+                </p>
+            </div>
+        </div>
+    {% elif pair.status == 'waitlisted' %}
+        <div class="rounded-xl bg-amber-50 border border-amber-300 overflow-hidden">
+            {% if pair.room_type and pair.room_type.image_static_path %}
+                <img src="{% static pair.room_type.image_static_path %}" alt="{{ pair.room_type.name }}"
+                     class="w-full h-40 object-cover">
+            {% endif %}
+            <div class="p-5 space-y-1.5">
+                <h2 class="font-extrabold text-amber-950 text-base">{% bi "Masuk Daftar Tunggu (Waitlist)" "Added to Waitlist" %}</h2>
+                <p class="text-sm text-amber-900">
+                    {% bi "Saat konfirmasi dilakukan, kuota kategori" "When confirmed, quota for" %} <strong>{{ pair.room_type.name }}</strong> {% bi "sedang penuh (0 kamar tersisa)." "was full (0 rooms remaining)." %}
+                    {% bi "Admin akan memproses waitlist berdasarkan urutan waktu (FIFO) jika kuota tersedia kembali." "Admin will process the waitlist in FIFO order if quota opens up." %}
+                </p>
+            </div>
+        </div>
+    {% elif pair.status == 'cancelled' %}
+        <div class="rounded-xl bg-rose-50 border border-rose-200 p-5 text-sm text-rose-900">
+            {% bi "Pasangan ini telah dibatalkan. Masing-masing mahasiswa kembali ke status mencari roommate." "This pair has been cancelled. Both students have returned to looking status." %}
+        </div>
+    {% elif pair.status == 'matched' and is_participant %}
+        {% if pair.room_type and partner_agreed and not my_agreed %}
+            <div class="rounded-xl bg-ui-tint border border-amber-300/80 p-4 space-y-3">
+                <p class="text-sm text-ink font-semibold">
+                    {{ partner.full_name }} {% bi "mengajukan konfirmasi untuk kategori" "proposed confirmation for" %}
+                    <strong>{{ pair.room_type.name }}</strong> ({{ pair.room_type.price|rupiah }}/{% bi "bln" "mo" %}, {% bi "sisa" "left" %} {{ pair.room_type.remaining_rooms }}).
+                </p>
+                <form method="post" action="{% url 'pair_confirm' pair.id %}"
+                      hx-post="{% url 'pair_confirm' pair.id %}"
+                      hx-target="#pair-action-panel"
+                      hx-swap="outerHTML">
+                    {% csrf_token %}
+                    <input type="hidden" name="room_type_id" value="{{ pair.room_type.id }}">
+                    <button type="submit"
+                            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm hover:bg-emerald-800 transition">
+                        {% bi "Setuju & Reservasi" "Agree & Reserve" %} {{ pair.room_type.name }}
+                    </button>
+                </form>
+            </div>
+        {% endif %}
+
+        {% if feasible_types %}
+            <form method="post" action="{% url 'pair_confirm' pair.id %}"
+                  hx-post="{% url 'pair_confirm' pair.id %}"
+                  hx-target="#pair-action-panel"
+                  hx-swap="outerHTML"
+                  class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label class="block text-sm font-bold text-ink mb-2">
+                        {% if pair.room_type and my_agreed %}
+                            {% bi "Kamu telah mengajukan" "You proposed" %} {{ pair.room_type.name }} ({% bi "menunggu persetujuan partner" "awaiting partner's approval" %}). {% bi "Ubah pilihan jika perlu:" "Change selection if needed:" %}
+                        {% else %}
+                            {% bi "Pilih Kategori Kamar Feasible Bersama:" "Choose Shared Feasible Room Category:" %}
+                        {% endif %}
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {% for rt in feasible_types %}
+                            <label class="overflow-hidden rounded-xl border cursor-pointer transition flex flex-col
+                                {% if pair.room_type_id == rt.id %}border-ink bg-ui-tint/50{% else %}border-stone-200 hover:border-stone-400{% endif %}">
+                                {% if rt.image_static_path %}
+                                    <div class="relative h-28 bg-stone-100 overflow-hidden">
+                                        <img src="{% static rt.image_static_path %}" alt="{{ rt.name }}"
+                                             class="w-full h-full object-cover">
+                                        <span class="absolute top-2.5 left-2.5 text-[10px] font-bold px-2 py-0.5 rounded-md {% if rt.has_ac %}bg-ink/85 text-ui-yellow{% else %}bg-white/90 text-ink{% endif %}">
+                                            {% if rt.has_ac %}AC{% else %}Non-AC{% endif %}
+                                        </span>
+                                    </div>
+                                {% endif %}
+                                <div class="flex items-start gap-3 p-3.5">
+                                    <input type="radio" name="room_type_id" value="{{ rt.id }}"
+                                           {% if pair.room_type_id == rt.id or not pair.room_type_id and forloop.first %}checked{% endif %}
+                                           class="mt-1 accent-ink">
+                                    <div class="text-xs leading-snug">
+                                        <div class="font-extrabold text-ink text-sm">{{ rt.name }}</div>
+                                        <div class="text-ui-bronze font-bold tabular-nums">{{ rt.price|rupiah }}/{% bi "org/bln" "person/mo" %}</div>
+                                        <div class="text-stone-500 mt-0.5">{{ rt.size_note|bi_size:lang }}</div>
+                                        <div class="mt-1 font-bold tabular-nums {% if rt.remaining_rooms > 0 %}text-emerald-700{% else %}text-amber-700{% endif %}">
+                                            {% if rt.remaining_rooms > 0 %}
+                                                {% bi "Sisa" "Left" %} {{ rt.remaining_rooms }} {% bi "kamar" "rooms" %}
+                                            {% else %}
+                                                {% bi "Kuota penuh (0 sisa — Waitlist)" "Quota full (0 left — Waitlist)" %}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <button type="submit"
+                        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-ui-yellow text-ink font-extrabold text-sm hover:bg-ui-hover transition">
+                    {% if partner_agreed and not my_agreed %}
+                        {% bi "Setuju / Ajukan Tipe Terpilih" "Agree / Propose Selected Type" %}
+                    {% elif my_agreed %}
+                        {% bi "Perbarui Pengajuan Konfirmasi" "Update Proposal" %}
+                    {% else %}
+                        {% bi "Ajukan Konfirmasi" "Propose Confirmation" %}
+                    {% endif %}
+                </button>
+            </form>
+        {% else %}
+            <div class="rounded-xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-900">
+                {% bi "Tidak ada kategori kamar yang memenuhi irisan pilihan & budget kalian saat ini." "No room category currently matches both of your selections and budgets." %}
+            </div>
+        {% endif %}
+    {% endif %}
+
+    {% if is_participant and pair.status in 'matched,confirmed,waitlisted' %}
+        <div class="pt-4 border-t border-stone-100 flex items-center justify-between gap-3 flex-wrap">
+            <p class="text-xs text-stone-500">{% bi "Ingin mencari teman sekamar lain? Pembatalan mengembalikan status ke looking." "Want to find another roommate? Cancelling returns both to looking status." %}</p>
+            <form method="post" action="{% url 'pair_cancel' pair.id %}"
+                  onsubmit="return confirm('{% bi "Yakin membatalkan pasangan ini? Kuota kamar (jika sudah confirmed) akan dikembalikan." "Are you sure you want to cancel this pair? Any reserved room quota will be restored." %}');">
+                {% csrf_token %}
+                <button type="submit"
+                        class="px-4 py-2 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 font-bold text-xs hover:bg-rose-100 transition">
+                    {% if partner_agreed and not my_agreed %}{% bi "Tolak & Batalkan Pasangan" "Decline & Cancel Pair" %}{% else %}{% bi "Batalkan Pasangan" "Cancel Pair" %}{% endif %}
+                </button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+{% endwith %}

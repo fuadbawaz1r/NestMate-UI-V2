@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static nestmate_extras %}
+
+{% block title %}{% bi "Status Penempatan" "Placement Status" %} — NestMate UI{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6">
+    {% with badge=profile.status|status_badge:lang %}
+    <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-stone-400">{% bi "Status Penempatan" "Placement Status" %}</p>
+                <h1 class="text-2xl font-extrabold text-ink tracking-[-0.02em] mt-0.5">{{ profile.full_name }}</h1>
+                <p class="text-sm text-stone-500 tabular-nums">NPM {{ profile.npm|default:"-" }} &middot; {{ profile.faculty }} ({{ profile.angkatan|default:"-" }})</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-md text-xs font-extrabold border {{ badge.1 }}">
+                {{ badge.0 }}
+            </span>
+        </div>
+
+        <!-- Stepper -->
+        <div class="grid grid-cols-5 gap-2 text-center text-[11px] font-bold">
+            <div class="p-2 rounded-lg {% if profile.status != 'survey' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% else %}bg-ink text-ui-yellow{% endif %}">
+                1. Survey
+            </div>
+            <div class="p-2 rounded-lg {% if profile.status in 'matched,confirmed,waitlisted,assigned' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% elif profile.status == 'looking' %}bg-ink text-ui-yellow{% else %}bg-stone-100 text-stone-400{% endif %}">
+                {% bi "2. Cari" "2. Search" %}
+            </div>
+            <div class="p-2 rounded-lg {% if profile.status in 'confirmed,waitlisted,assigned' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% elif profile.status == 'matched' %}bg-ink text-ui-yellow{% else %}bg-stone-100 text-stone-400{% endif %}">
+                3. Match
+            </div>
+            <div class="p-2 rounded-lg {% if profile.status == 'assigned' %}bg-emerald-50 text-emerald-800 border border-emerald-200{% elif profile.status in 'confirmed,waitlisted' %}bg-ink text-ui-yellow{% else %}bg-stone-100 text-stone-400{% endif %}">
+                {% bi "4. Kuota" "4. Quota" %}
+            </div>
+            <div class="p-2 rounded-lg {% if profile.status == 'assigned' %}bg-ink text-ui-yellow{% else %}bg-stone-100 text-stone-400{% endif %}">
+                {% bi "5. Kamar" "5. Room" %}
+            </div>
+        </div>
+
+        {% if active_pair %}
+            <div class="rounded-xl bg-canvas border border-stone-200 p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-[0.06em] text-stone-400">{% bi "Roommate Terpilih" "Selected Roommate" %}</p>
+                        <p class="text-lg font-extrabold text-ink mt-0.5">{{ partner.full_name }}</p>
+                        <p class="text-xs text-stone-600 tabular-nums">NPM {{ partner.npm }} &middot; {{ partner.faculty }} ({{ partner.angkatan }}) &middot; {{ partner.user.email }}</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-ui-tint text-ui-bronze text-xs font-extrabold tabular-nums">
+                        {% bi "Skor" "Score" %} {{ active_pair.score|floatformat:0 }}%
+                    </span>
+                </div>
+
+                {% if active_pair.room_type %}
+                    <div class="flex items-center gap-3 bg-white rounded-xl border border-stone-200 p-3">
+                        {% if active_pair.room_type.image_static_path %}
+                            <img src="{% static active_pair.room_type.image_static_path %}" alt="{{ active_pair.room_type.name }}"
+                                 class="w-16 h-14 rounded-lg object-cover shrink-0">
+                        {% endif %}
+                        <div class="text-sm text-ink">
+                            <div>{% bi "Kategori Kamar:" "Room Category:" %} <strong>{{ active_pair.room_type.name }}</strong></div>
+                            <div class="text-xs text-stone-500 tabular-nums">{{ active_pair.room_type.price|rupiah }}/{% bi "org/bln" "person/mo" %} &middot; {{ active_pair.room_type.size_note|bi_size:lang }}</div>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if active_pair.status == 'assigned' %}
+                    <div class="rounded-xl bg-ink text-white p-4 text-center">
+                        <span class="text-[11px] uppercase tracking-[0.08em] font-bold text-ui-yellow block">{% bi "Nomor Kamar Fisik" "Physical Room Number" %}</span>
+                        <span class="text-2xl font-extrabold tabular-nums">{{ active_pair.room_number }}</span>
+                    </div>
+                {% endif %}
+
+                <div>
+                    <a href="{% url 'pair_detail' active_pair.id %}"
+                       class="inline-block px-5 py-2.5 rounded-xl bg-ui-yellow text-ink font-extrabold text-sm hover:bg-ui-hover transition">
+                        {% bi "Kelola Detail Pasangan" "Manage Pair Details" %} &rarr;
+                    </a>
+                </div>
+            </div>
+        {% elif profile.status == 'survey' %}
+            <div class="text-center py-4 space-y-3">
+                <p class="text-sm text-stone-500">{% bi "Kamu belum melengkapi survey gaya hidup dan pilihan kategori kamar." "You have not completed your lifestyle survey and room category choices yet." %}</p>
+                <a href="{% url 'survey' %}" class="inline-block px-5 py-2.5 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800 transition">
+                    {% bi "Isi Survey Sekarang" "Fill Survey Now" %}
+                </a>
+            </div>
+        {% else %}
+            <div class="text-center py-4 space-y-3">
+                <p class="text-sm text-stone-500">{% bi "Kamu sedang mencari teman sekamar. Cek feed rekomendasi untuk menyukai kandidat yang cocok." "You are currently looking for a roommate. Check the recommendations feed to like compatible candidates." %}</p>
+                <a href="{% url 'feed' %}" class="inline-block px-5 py-2.5 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800 transition">
+                    {% bi "Buka Feed Rekomendasi" "Open Recommendations Feed" %}
+                </a>
+            </div>
+        {% endif %}
+    </div>
+    {% endwith %}
+</div>
+{% endblock %}

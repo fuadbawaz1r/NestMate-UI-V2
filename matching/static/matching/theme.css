@@ -1,0 +1,394 @@
+/* NestMate UI — Design Tokens (Light & Dark Mode) + Circular Reveal View Transitions */
+
+:root {
+    --bg-canvas: #FAF9F6;
+    --bg-surface: #FFFFFF;
+    --bg-surface-elevated: #FFFFFF;
+    --bg-subtle: #F5F5F4;
+    --bg-header: rgba(250, 249, 246, 0.9);
+    --bg-mobile-nav: rgba(255, 255, 255, 0.95);
+    --border-color: #E7E5E4;
+    --border-strong: #D6D3D1;
+    --border-subtle: #F5F5F4;
+    --text-ink: #18181B;
+    --text-secondary: #57534E;
+    --text-muted: #78716C;
+    --text-faint: #A8A29E;
+    --ui-yellow: #F2C200;
+    --ui-hover: #DDA900;
+    --ui-tint: #FDF6D8;
+    --ui-bronze: #7A5B00;
+    --btn-primary-bg: #18181B;
+    --btn-primary-text: #FFFFFF;
+    --btn-primary-hover: #27272A;
+    --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
+    color-scheme: light;
+}
+
+html.dark {
+    --bg-canvas: #111110;
+    --bg-surface: #1C1B19;
+    --bg-surface-elevated: #23221F;
+    --bg-subtle: #262522;
+    --bg-header: rgba(17, 17, 16, 0.88);
+    --bg-mobile-nav: rgba(24, 23, 21, 0.96);
+    --border-color: #2E2C28;
+    --border-strong: #44403C;
+    --border-subtle: #252420;
+    --text-ink: #FAF9F6;
+    --text-secondary: #D6D3D1;
+    --text-muted: #A8A29E;
+    --text-faint: #78716C;
+    --ui-yellow: #F2C200;
+    --ui-hover: #FFCE1A;
+    --ui-tint: rgba(242, 194, 0, 0.14);
+    --ui-bronze: #F7D046;
+    --btn-primary-bg: #FAF9F6;
+    --btn-primary-text: #18181B;
+    --btn-primary-hover: #E7E5E4;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+}
+
+/* Base surface */
+html,
+body {
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+}
+
+/* Prevent element-level transitions during View Transition snapshot capture */
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+    transition: none !important;
+}
+
+/* View Transitions API — Circular Reveal Layering */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+html.theme-to-dark::view-transition-old(root) {
+    z-index: 1;
+}
+html.theme-to-dark::view-transition-new(root) {
+    z-index: 9999;
+}
+
+html.theme-to-light::view-transition-old(root) {
+    z-index: 9999;
+}
+html.theme-to-light::view-transition-new(root) {
+    z-index: 1;
+}
+
+/* Fallback overlay for browsers without View Transitions API */
+.theme-reveal-fallback {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+}
+
+/* Theme toggle button icon transitions */
+#theme-toggle-btn .icon-sun,
+#theme-toggle-btn .icon-moon {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+html:not(.dark) #theme-toggle-btn .icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+html:not(.dark) #theme-toggle-btn .icon-moon {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.5);
+    position: absolute;
+}
+
+html.dark #theme-toggle-btn .icon-sun {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.5);
+    position: absolute;
+}
+html.dark #theme-toggle-btn .icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* ==================== DARK MODE TOKEN MAPPING ==================== */
+/* Consistent coverage across all existing Tailwind utility classes without altering layout */
+
+html.dark .bg-canvas,
+html.dark .bg-canvas\/40,
+html.dark .bg-canvas\/70 {
+    background-color: var(--bg-canvas) !important;
+}
+
+html.dark .bg-canvas\/90 {
+    background-color: var(--bg-header) !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/70,
+html.dark .bg-white\/60 {
+    background-color: var(--bg-surface) !important;
+}
+
+html.dark nav.fixed.bottom-0 {
+    background-color: var(--bg-mobile-nav) !important;
+}
+
+html.dark .bg-stone-100,
+html.dark .bg-stone-200 {
+    background-color: var(--bg-subtle) !important;
+}
+
+html.dark .hover\:bg-stone-50:hover,
+html.dark .hover\:bg-stone-100:hover,
+html.dark .hover\:bg-stone-200\/60:hover,
+html.dark .hover\:bg-canvas\/70:hover {
+    background-color: #2C2A26 !important;
+}
+
+/* Borders & Dividers */
+html.dark .border-stone-100 {
+    border-color: var(--border-subtle) !important;
+}
+
+html.dark .border-stone-200,
+html.dark .border-stone-200\/90,
+html.dark .border-stone-200\/80 {
+    border-color: var(--border-color) !important;
+}
+
+html.dark .border-stone-300 {
+    border-color: var(--border-strong) !important;
+}
+
+html.dark .border-ink {
+    border-color: #F2C200 !important;
+}
+
+html.dark .hover\:border-ink:hover,
+html.dark .hover\:border-stone-400:hover {
+    border-color: #78716C !important;
+}
+
+html.dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--border-subtle) !important;
+}
+
+html.dark .divide-stone-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--border-color) !important;
+}
+
+/* Typography */
+html.dark .text-ink,
+html.dark .text-stone-900,
+html.dark .text-stone-800 {
+    color: var(--text-ink) !important;
+}
+
+html.dark .text-stone-700,
+html.dark .text-stone-600 {
+    color: var(--text-secondary) !important;
+}
+
+html.dark .text-stone-500 {
+    color: var(--text-muted) !important;
+}
+
+html.dark .text-stone-400 {
+    color: var(--text-faint) !important;
+}
+
+html.dark .hover\:text-ink:hover {
+    color: var(--text-ink) !important;
+}
+
+/* Brand accents in Dark Mode */
+html.dark .bg-ui-tint,
+html.dark .bg-ui-tint\/70,
+html.dark .bg-ui-tint\/50 {
+    background-color: var(--ui-tint) !important;
+}
+
+html.dark .text-ui-bronze {
+    color: var(--ui-bronze) !important;
+}
+
+html.dark .bg-ui-yellow {
+    background-color: var(--ui-yellow) !important;
+    color: #18181B !important;
+}
+
+html.dark .bg-ui-yellow.text-ink,
+html.dark .peer:checked ~ .peer-checked\:bg-ink {
+    color: #18181B;
+}
+
+/* Primary dark buttons / pills (bg-ink text-white) -> inverted high-contrast in dark mode.
+   Hanya untuk elemen interaktif; kotak informasi (div) tetap gelap agar teks di dalamnya terbaca. */
+html.dark a.bg-ink.text-white,
+html.dark button.bg-ink.text-white {
+    background-color: var(--btn-primary-bg) !important;
+    color: var(--btn-primary-text) !important;
+}
+
+html.dark a.bg-ink.text-white:hover,
+html.dark button.bg-ink.text-white:hover {
+    background-color: var(--btn-primary-hover) !important;
+}
+
+/* Kotak informasi gelap (mis. penempatan kamar fisik) di dark mode */
+html.dark div.bg-ink {
+    background-color: #262522 !important;
+    color: #FAF9F6 !important;
+    border: 1px solid var(--border-strong);
+}
+
+html.dark .text-white {
+    color: #FAF9F6;
+}
+
+html.dark a.bg-ink.text-white .text-ui-yellow,
+html.dark button.bg-ink.text-white .text-ui-yellow {
+    color: #B45309 !important;
+}
+
+/* Dark badges/boxes that have yellow text on ink stay deep elevated charcoal with bright yellow text */
+html.dark .bg-ink.text-ui-yellow,
+html.dark .bg-ink\/85.text-ui-yellow,
+html.dark .peer:checked ~ .peer-checked\:bg-ink.peer-checked\:text-ui-yellow {
+    background-color: #262522 !important;
+    color: #F2C200 !important;
+    border-color: #F2C200 !important;
+}
+
+/* Peer checked cards in survey */
+html.dark .peer:checked ~ .peer-checked\:border-ink {
+    border-color: #F2C200 !important;
+}
+
+html.dark .peer:checked ~ .peer-checked\:bg-ui-tint\/70 {
+    background-color: rgba(242, 194, 0, 0.14) !important;
+}
+
+/* Semantic Status & Alert Surfaces in Dark Mode */
+html.dark .bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.12) !important;
+}
+html.dark .border-emerald-200,
+html.dark .border-emerald-200\/80 {
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+html.dark .text-emerald-950,
+html.dark .text-emerald-900,
+html.dark .text-emerald-800,
+html.dark .text-emerald-700 {
+    color: #6EE7B7 !important;
+}
+
+html.dark .bg-rose-50 {
+    background-color: rgba(244, 63, 94, 0.13) !important;
+}
+html.dark .border-rose-200,
+html.dark .border-rose-300 {
+    border-color: rgba(244, 63, 94, 0.35) !important;
+}
+html.dark .text-rose-900,
+html.dark .text-rose-800,
+html.dark .text-rose-700,
+html.dark .hover\:text-rose-800:hover {
+    color: #FDA4AF !important;
+}
+
+html.dark .hover\:bg-rose-50:hover,
+html.dark .hover\:bg-rose-100:hover {
+    background-color: rgba(244, 63, 94, 0.2) !important;
+}
+html.dark .hover\:border-rose-300:hover {
+    border-color: rgba(244, 63, 94, 0.5) !important;
+}
+html.dark .hover\:bg-emerald-800:hover {
+    background-color: #047857 !important;
+}
+
+html.dark .bg-amber-50 {
+    background-color: rgba(245, 158, 11, 0.14) !important;
+}
+html.dark .border-amber-300,
+html.dark .border-amber-300\/80,
+html.dark .border-amber-300\/70 {
+    border-color: rgba(245, 158, 11, 0.38) !important;
+}
+html.dark .text-amber-950,
+html.dark .text-amber-900,
+html.dark .text-amber-800,
+html.dark .text-amber-700 {
+    color: #FCD34D !important;
+}
+
+html.dark .bg-sky-50 {
+    background-color: rgba(56, 189, 248, 0.14) !important;
+}
+html.dark .border-sky-200 {
+    border-color: rgba(56, 189, 248, 0.32) !important;
+}
+html.dark .text-sky-900,
+html.dark .text-sky-800 {
+    color: #7DD3FC !important;
+}
+
+/* Form controls (inputs, selects, options, disabled states) */
+html.dark input[type="text"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark input[type="number"],
+html.dark select,
+html.dark textarea {
+    background-color: var(--bg-subtle) !important;
+    color: var(--text-ink) !important;
+    border-color: var(--border-strong) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #78716C !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+    background-color: #1F1E1B !important;
+    border-color: #F2C200 !important;
+}
+
+html.dark input:disabled,
+html.dark select:disabled {
+    background-color: #181715 !important;
+    color: #78716C !important;
+}
+
+html.dark code {
+    background-color: var(--bg-subtle);
+    color: var(--text-ink);
+}
+
+/* Titik indikator pada pesan flash (span.bg-ink) harus terlihat di dark mode */
+html.dark span.bg-ink:empty {
+    background-color: #F2C200 !important;
+}
+
+
+/* Hover tombol primer (bg-ink) di dark mode */
+html.dark .hover\:bg-stone-800:hover {
+    background-color: var(--btn-primary-hover) !important;
+}
+

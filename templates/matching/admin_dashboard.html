@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+{% load static nestmate_extras %}
+
+{% block title %}{% bi "Dashboard Admin Asrama" "Dorm Admin Dashboard" %} — NestMate UI{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-ui-bronze">{% bi "Panel Administrasi" "Administration Panel" %}</p>
+            <h1 class="text-2xl font-extrabold text-ink tracking-[-0.02em] mt-0.5">{% bi "Dashboard Asrama NestMate UI" "NestMate UI Dormitory Dashboard" %}</h1>
+            <p class="text-sm text-stone-500 mt-0.5">{% bi "Pantau kuota kategori kamar, jalankan auto-match, proses waitlist FIFO, dan tetapkan nomor kamar fisik." "Monitor room category quotas, run auto-match, process FIFO waitlist, and assign physical room numbers." %}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <form method="post" action="{% url 'admin_auto_match' %}">
+                {% csrf_token %}
+                <button type="submit"
+                        class="px-4 py-2.5 rounded-xl bg-ui-yellow text-ink font-extrabold text-xs hover:bg-ui-hover transition">
+                    {% bi "Auto-Match Sisa" "Auto-Match Remaining" %} ({{ unmatched_looking }})
+                </button>
+            </form>
+            <form method="post" action="{% url 'admin_process_waitlist' %}">
+                {% csrf_token %}
+                <button type="submit"
+                        class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-ink font-bold text-xs hover:border-ink transition">
+                    {% bi "Proses Waitlist" "Process Waitlist" %} ({{ pair_counts.waitlisted }})
+                </button>
+            </form>
+            <a href="{% url 'admin_export_csv' %}"
+               class="px-4 py-2.5 rounded-xl bg-ink text-white font-bold text-xs hover:bg-stone-800 transition">
+                {% bi "Export Manifest CSV" "Export CSV Manifest" %}
+            </a>
+            <a href="{% url 'admin_room_types' %}"
+               class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-700 font-bold text-xs hover:border-ink hover:text-ink transition">
+                {% bi "Kelola Kuota" "Manage Quotas" %}
+            </a>
+        </div>
+    </div>
+
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-white rounded-xl border border-stone-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-[0.04em] text-stone-400">{% bi "Belum Match" "Unmatched" %}</p>
+            <p class="text-2xl font-extrabold text-ui-bronze tabular-nums mt-1">{{ total_unmatched }}</p>
+            <p class="text-[11px] text-stone-400 tabular-nums">{{ unmatched_looking }} looking &middot; {{ unmatched_survey }} survey</p>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-[0.04em] text-stone-400">Matched</p>
+            <p class="text-2xl font-extrabold text-sky-800 tabular-nums mt-1">{{ pair_counts.matched }}</p>
+            <p class="text-[11px] text-stone-400">{% bi "Tunggu konfirmasi" "Awaiting confirm" %}</p>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-[0.04em] text-stone-400">Confirmed</p>
+            <p class="text-2xl font-extrabold text-emerald-700 tabular-nums mt-1">{{ pair_counts.confirmed }}</p>
+            <p class="text-[11px] text-stone-400">{% bi "Siap isi no. kamar" "Ready to assign" %}</p>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-[0.04em] text-stone-400">Waitlisted</p>
+            <p class="text-2xl font-extrabold text-amber-700 tabular-nums mt-1">{{ pair_counts.waitlisted }}</p>
+            <p class="text-[11px] text-stone-400">{% bi "Antrean kuota" "Quota queue" %}</p>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-[0.04em] text-stone-400">Assigned</p>
+            <p class="text-2xl font-extrabold text-ink tabular-nums mt-1">{{ pair_counts.assigned }}</p>
+            <p class="text-[11px] text-stone-400">{% bi "Sudah dapat kamar" "Room assigned" %}</p>
+        </div>
+        <div class="bg-white rounded-xl border border-stone-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-[0.04em] text-stone-400">Cancelled</p>
+            <p class="text-2xl font-extrabold text-stone-400 tabular-nums mt-1">{{ pair_counts.cancelled }}</p>
+            <p class="text-[11px] text-stone-400">{% bi "Riwayat batal" "Cancelled history" %}</p>
+        </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+        <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+            <h2 class="font-extrabold text-ink text-sm">{% bi "Kuota & Fill-Rate per Tipe Kamar" "Quota & Fill-Rate per Room Type" %}</h2>
+            <a href="{% url 'admin_room_types' %}" class="text-xs font-bold text-ink underline decoration-ui-yellow decoration-2">{% bi "Edit Kuota" "Edit Quotas" %} &rarr;</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-px bg-stone-200">
+            {% for rt in room_types %}
+                <div class="bg-white flex flex-col justify-between">
+                    {% if rt.image_static_path %}
+                        <img src="{% static rt.image_static_path %}" alt="{{ rt.name }}"
+                             class="w-full h-28 object-cover">
+                    {% endif %}
+                    <div class="p-4 space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-extrabold text-ink text-sm">{{ rt.name }}</h3>
+                                <p class="text-xs text-stone-500 tabular-nums">{{ rt.price|rupiah }}/{% bi "bln" "mo" %}</p>
+                            </div>
+                            <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-stone-100 text-ink tabular-nums">
+                                {{ rt.fill_rate }}%
+                            </span>
+                        </div>
+                        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-ui-yellow rounded-full" style="width: {{ rt.fill_rate|floatformat:0 }}%"></div>
+                        </div>
+                        <div class="flex justify-between text-xs tabular-nums">
+                            <span class="text-stone-500">{% bi "Terisi:" "Filled:" %} <strong class="text-ink">{{ rt.occupied_rooms }}</strong>/{{ rt.total_rooms }}</span>
+                            <span class="font-extrabold {% if rt.remaining_rooms > 0 %}text-emerald-700{% else %}text-rose-700{% endif %}">
+                                {% bi "Sisa:" "Left:" %} {{ rt.remaining_rooms }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+        <div class="px-5 py-4 border-b border-stone-200">
+            <h2 class="font-extrabold text-ink text-sm">{% bi "Pasangan Confirmed — Siap Ditetapkan Nomor Kamar" "Confirmed Pairs — Ready for Room Assignment" %}</h2>
+            <p class="text-xs text-stone-500 mt-0.5">{% bi "Isi nomor kamar fisik dari sistem offline asrama untuk mengubah status menjadi Assigned." "Enter physical room numbers from the offline dorm system to mark pairs Assigned." %}</p>
+        </div>
+        {% if confirmed_pairs %}
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-canvas text-[11px] font-bold uppercase tracking-[0.05em] text-stone-500 border-b border-stone-200">
+                        <tr>
+                            <th class="px-4 py-3">Pair</th>
+                            <th class="px-4 py-3">{% bi "Mahasiswa A" "Student A" %}</th>
+                            <th class="px-4 py-3">{% bi "Mahasiswa B" "Student B" %}</th>
+                            <th class="px-4 py-3">{% bi "Tipe Kamar" "Room Type" %}</th>
+                            <th class="px-4 py-3">{% bi "Skor" "Score" %}</th>
+                            <th class="px-4 py-3">{% bi "Input Nomor Kamar" "Assign Room Number" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-100">
+                        {% for pair in confirmed_pairs %}
+                            <tr class="hover:bg-canvas/70">
+                                <td class="px-4 py-3 font-bold text-stone-600 tabular-nums">#{{ pair.id }}</td>
+                                <td class="px-4 py-3">
+                                    <div class="font-bold text-ink">{{ pair.student_a.full_name }}</div>
+                                    <div class="text-xs text-stone-500 tabular-nums">{{ pair.student_a.npm }}</div>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <div class="font-bold text-ink">{{ pair.student_b.full_name }}</div>
+                                    <div class="text-xs text-stone-500 tabular-nums">{{ pair.student_b.npm }}</div>
+                                </td>
+                                <td class="px-4 py-3 font-semibold text-ink">{{ pair.room_type.name }}</td>
+                                <td class="px-4 py-3 font-extrabold text-ui-bronze tabular-nums">{{ pair.score|floatformat:0 }}%</td>
+                                <td class="px-4 py-3">
+                                    <form method="post" action="{% url 'admin_assign_room' pair.id %}" class="flex items-center gap-2">
+                                        {% csrf_token %}
+                                        <input type="text" name="room_number" required placeholder="A-204"
+                                               class="w-28 rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-ui-yellow focus:border-ink">
+                                        <button type="submit"
+                                                class="px-3 py-1.5 rounded-lg bg-ink text-white text-xs font-bold hover:bg-stone-800 whitespace-nowrap transition">
+                                            {% bi "Tetapkan" "Assign" %}
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="p-6 text-sm text-stone-500 text-center">{% bi "Belum ada pasangan berstatus confirmed yang menunggu nomor kamar." "No confirmed pairs awaiting room numbers." %}</p>
+        {% endif %}
+    </section>
+
+    <section class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+        <div class="px-5 py-4 border-b border-stone-200">
+            <h2 class="font-extrabold text-ink text-sm">{% bi "Pasangan Matched (Belum Konfirmasi Kuota)" "Matched Pairs (Awaiting Quota Confirmation)" %}</h2>
+            <p class="text-xs text-stone-500 mt-0.5">{% bi "Termasuk hasil Auto-Match. Mahasiswa dapat konfirmasi sendiri atau Admin dapat mengonfirmasi manual per pair." "Includes Auto-Match results. Students can confirm themselves or Admin can manually confirm per pair." %}</p>
+        </div>
+        {% if matched_items %}
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-canvas text-[11px] font-bold uppercase tracking-[0.05em] text-stone-500 border-b border-stone-200">
+                        <tr>
+                            <th class="px-4 py-3">Pair</th>
+                            <th class="px-4 py-3">{% bi "Pasangan" "Pair" %}</th>
+                            <th class="px-4 py-3">{% bi "Skor" "Score" %}</th>
+                            <th class="px-4 py-3">{% bi "Persetujuan" "Approvals" %}</th>
+                            <th class="px-4 py-3">{% bi "Konfirmasi Manual Admin" "Manual Admin Confirmation" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-100">
+                        {% for item in matched_items %}
+                            {% with pair=item.pair %}
+                            <tr class="hover:bg-canvas/70">
+                                <td class="px-4 py-3 font-bold text-ink tabular-nums">
+                                    <a href="{% url 'pair_detail' pair.id %}" class="underline decoration-ui-yellow decoration-2">#{{ pair.id }}</a>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <div class="font-bold text-ink">{{ pair.student_a.full_name }} <span class="text-stone-400 font-normal tabular-nums">({{ pair.student_a.npm }})</span></div>
+                                    <div class="font-bold text-ink">&amp; {{ pair.student_b.full_name }} <span class="text-stone-400 font-normal tabular-nums">({{ pair.student_b.npm }})</span></div>
+                                </td>
+                                <td class="px-4 py-3 font-extrabold text-ui-bronze tabular-nums">{{ pair.score|floatformat:0 }}%</td>
+                                <td class="px-4 py-3 text-xs">
+                                    <div class="font-semibold text-stone-700">A: {% if pair.agree_a %}{% bi "Ya" "Yes" %}{% else %}-{% endif %} &middot; B: {% if pair.agree_b %}{% bi "Ya" "Yes" %}{% else %}-{% endif %}</div>
+                                    {% if pair.room_type %}
+                                        <div class="text-stone-500">{% bi "Saran:" "Suggested:" %} {{ pair.room_type.name }}</div>
+                                    {% endif %}
+                                </td>
+                                <td class="px-4 py-3">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <form method="post" action="{% url 'admin_confirm_pair' pair.id %}" class="flex items-center gap-2">
+                                            {% csrf_token %}
+                                            <select name="room_type_id" class="rounded-lg border border-stone-300 px-2 py-1.5 text-xs bg-white">
+                                                {% for rt in item.feasible_types %}
+                                                    <option value="{{ rt.id }}" {% if pair.room_type_id == rt.id %}selected{% endif %}>
+                                                        {{ rt.name }} ({% bi "Sisa" "Left" %} {{ rt.remaining_rooms }})
+                                                    </option>
+                                                {% endfor %}
+                                            </select>
+                                            <button type="submit"
+                                                    class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition">
+                                                {% bi "Konfirmasi" "Confirm" %}
+                                            </button>
+                                        </form>
+                                        <form method="post" action="{% url 'admin_cancel_pair' pair.id %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-50 transition">
+                                                {% bi "Batal" "Cancel" %}
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endwith %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="p-6 text-sm text-stone-500 text-center">{% bi "Tidak ada pasangan berstatus matched saat ini." "No pairs in matched status currently." %}</p>
+        {% endif %}
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+                <h2 class="font-extrabold text-ink text-sm">{% bi "Antrean Waitlist (FIFO)" "Waitlist Queue (FIFO)" %}</h2>
+                <span class="text-xs font-bold text-amber-800 tabular-nums">{{ waitlisted_pairs|length }} {% bi "pasangan" "pairs" %}</span>
+            </div>
+            {% if waitlisted_pairs %}
+                <div class="divide-y divide-stone-100">
+                    {% for pair in waitlisted_pairs %}
+                        <div class="p-4 flex items-center justify-between gap-3 text-sm">
+                            <div>
+                                <div class="font-bold text-ink">#{{ pair.id }}: {{ pair.student_a.full_name }} &amp; {{ pair.student_b.full_name }}</div>
+                                <div class="text-xs text-stone-500">{{ pair.room_type.name }} &middot; {{ pair.created_at|date:"d M Y H:i" }}</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-300 text-xs font-bold">Waitlist</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="p-6 text-sm text-stone-500 text-center">{% bi "Antrean waitlist kosong." "Waitlist queue is empty." %}</p>
+            {% endif %}
+        </section>
+
+        <section class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+                <h2 class="font-extrabold text-ink text-sm">{% bi "Sudah Ditetapkan (Assigned)" "Assigned Rooms" %}</h2>
+                <span class="text-xs font-bold text-ink tabular-nums">{{ assigned_pairs|length }} {% bi "pasangan" "pairs" %}</span>
+            </div>
+            {% if assigned_pairs %}
+                <div class="divide-y divide-stone-100">
+                    {% for pair in assigned_pairs %}
+                        <div class="p-4 flex items-center justify-between gap-3 text-sm">
+                            <div>
+                                <div class="font-bold text-ink">#{{ pair.id }}: {{ pair.student_a.full_name }} &amp; {{ pair.student_b.full_name }}</div>
+                                <div class="text-xs text-stone-500">{{ pair.room_type.name }} &middot; {% bi "Skor" "Score" %} {{ pair.score|floatformat:0 }}%</div>
+                            </div>
+                            <span class="px-3 py-1 rounded-md bg-ink text-ui-yellow text-xs font-extrabold tabular-nums">
+                                {% bi "Kamar" "Room" %} {{ pair.room_number }}
+                            </span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="p-6 text-sm text-stone-500 text-center">{% bi "Belum ada pasangan yang ditetapkan nomor kamar." "No pairs have been assigned room numbers yet." %}</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

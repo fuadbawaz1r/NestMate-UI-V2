@@ -1,0 +1,243 @@
+﻿{% load static nestmate_extras %}
+<!DOCTYPE html>
+<html lang="{{ lang|default:'id' }}" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NestMate UI — {% bi "Teman Sekamar Asrama UI" "UI Dorm Roommate Matching" %}{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'matching/logo.svg' %}">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('nestmate-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (!saved && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.dataset.theme = 'dark';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.dataset.theme = 'light';
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#FAF9F6',
+                        ink: '#18181B',
+                        ui: {
+                            yellow: '#F2C200',
+                            hover: '#DDA900',
+                            tint: '#FDF6D8',
+                            bronze: '#7A5B00',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{% static 'matching/theme.css' %}">
+    <script defer src="{% static 'matching/theme.js' %}"></script>
+    <style>
+        body {
+            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .htmx-indicator { display: none; }
+        .htmx-request .htmx-indicator, .htmx-request.htmx-indicator { display: inline-flex; }
+    </style>
+</head>
+<body class="bg-canvas text-ink min-h-screen flex flex-col pb-20 md:pb-0 selection:bg-ui-yellow selection:text-ink"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-stone-200/90">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="{% url 'home' %}" class="flex items-center gap-2.5 group shrink-0">
+                <img src="{% static 'matching/logo.svg' %}" alt="Logo NestMate UI" class="w-9 h-9 rounded-[10px] shadow-xs group-hover:scale-[1.03] transition-transform">
+                <div class="leading-none">
+                    <span class="font-extrabold text-ink tracking-[-0.03em] text-[17px] block">
+                        NestMate <span class="text-ui-bronze">UI</span>
+                    </span>
+                    <span class="text-[11px] font-medium text-stone-500 hidden sm:block mt-0.5">{% bi "Asrama Universitas Indonesia" "Universitas Indonesia Dormitory" %}</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-1 text-[13px] font-semibold">
+                {% if user.is_authenticated %}
+                    {% if user.is_staff and not user.profile %}
+                        <a href="{% url 'admin_dashboard' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name == 'admin_dashboard' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Dashboard" "Dashboard" %}</a>
+                        <a href="{% url 'admin_room_types' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name == 'admin_room_types' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Tipe Kamar" "Room Types" %}</a>
+                        <a href="{% url 'admin_export_csv' %}" class="px-3.5 py-2 rounded-lg text-stone-600 hover:text-ink hover:bg-stone-200/60 transition">{% bi "Export CSV" "Export CSV" %}</a>
+                        <a href="/admin/" class="px-3.5 py-2 rounded-lg text-stone-600 hover:text-ink hover:bg-stone-200/60 transition">Django Admin</a>
+                    {% elif user.profile %}
+                        <a href="{% url 'feed' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name == 'feed' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Rekomendasi" "Discover" %}</a>
+                        <a href="{% url 'matches_list' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name in 'matches_list,pair_detail' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Pasangan" "Matches" %}</a>
+                        <a href="{% url 'status_page' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name == 'status_page' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Status" "Status" %}</a>
+                        <a href="{% url 'survey' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name == 'survey' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Survey" "Survey" %}</a>
+                        {% if user.is_staff %}
+                            <a href="{% url 'admin_dashboard' %}" class="px-3.5 py-2 rounded-lg text-ui-bronze bg-ui-tint hover:bg-ui-yellow/40 transition">Admin</a>
+                        {% endif %}
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}" class="px-3.5 py-2 rounded-lg text-stone-700 hover:bg-stone-200/60 transition">{% bi "Masuk" "Sign In" %}</a>
+                    <a href="{% url 'register' %}" class="px-4 py-2 rounded-lg bg-ink text-white font-bold hover:bg-stone-800 transition">{% bi "Daftar Akun" "Register" %}</a>
+                {% endif %}
+            </nav>
+
+            <!-- Language Switcher + Theme Toggle + User & Logout -->
+            <div class="flex items-center gap-2">
+                <!-- ID / EN Toggle -->
+                <div class="inline-flex items-center rounded-lg border border-stone-300 bg-white p-0.5 text-[11px] font-extrabold" role="group" aria-label="Language switch">
+                    <a href="{% url 'set_language' 'id' %}?next={{ request.get_full_path|urlencode }}"
+                       class="px-2 py-1 rounded-md transition {% if lang != 'en' %}bg-ink text-ui-yellow{% else %}text-stone-500 hover:text-ink{% endif %}">
+                        ID
+                    </a>
+                    <a href="{% url 'set_language' 'en' %}?next={{ request.get_full_path|urlencode }}"
+                       class="px-2 py-1 rounded-md transition {% if lang == 'en' %}bg-ink text-ui-yellow{% else %}text-stone-500 hover:text-ink{% endif %}">
+                        EN
+                    </a>
+                </div>
+
+                <!-- Dark / Light Mode Circular Reveal Toggle -->
+                <button type="button"
+                        id="theme-toggle-btn"
+                        data-label-dark="{% bi 'Aktifkan Mode Gelap' 'Switch to Dark Mode' %}"
+                        data-label-light="{% bi 'Aktifkan Mode Terang' 'Switch to Light Mode' %}"
+                        aria-label="{% bi 'Ubah tema' 'Toggle theme' %}"
+                        aria-pressed="false"
+                        class="relative w-8 h-8 rounded-lg border border-stone-300 bg-white text-ink hover:border-ink active:scale-95 transition flex items-center justify-center shrink-0">
+                    <!-- Sun icon (Light Mode) -->
+                    <svg class="icon-sun w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                    </svg>
+                    <!-- Moon icon (Dark Mode) -->
+                    <svg class="icon-moon w-4 h-4 text-ui-yellow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+
+                {% if user.is_authenticated %}
+                    <div class="hidden sm:flex flex-col items-end text-xs leading-tight ml-1">
+                        <span class="font-bold text-ink">{{ user.get_full_name|default:user.username }}</span>
+                        {% if user.profile %}
+                            <span class="text-stone-500 tabular-nums">{{ user.profile.npm|default:"-" }}</span>
+                        {% else %}
+                            <span class="text-ui-bronze font-semibold">{% bi "Admin Asrama" "Dorm Admin" %}</span>
+                        {% endif %}
+                    </div>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 hover:text-ink transition">
+                            {% bi "Keluar" "Sign Out" %}
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="md:hidden px-3 py-1.5 text-xs font-bold rounded-lg bg-ink text-white">
+                        {% bi "Masuk" "Sign In" %}
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+        <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-4 space-y-2">
+            {% for message in messages %}
+                <div class="rounded-xl px-4 py-3 text-sm font-medium border flex items-center gap-2.5
+                    {% if 'error' in message.tags %}bg-rose-50 text-rose-900 border-rose-200
+                    {% elif 'warning' in message.tags %}bg-amber-50 text-amber-950 border-amber-300
+                    {% elif 'success' in message.tags %}bg-emerald-50 text-emerald-900 border-emerald-200
+                    {% else %}bg-white text-stone-800 border-stone-200{% endif %}">
+                    <span class="w-1.5 h-1.5 rounded-full shrink-0
+                        {% if 'error' in message.tags %}bg-rose-600
+                        {% elif 'warning' in message.tags %}bg-amber-500
+                        {% elif 'success' in message.tags %}bg-emerald-600
+                        {% else %}bg-ink{% endif %}"></span>
+                    <span>{% bi_text message %}</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer (desktop) -->
+    <footer class="hidden md:block border-t border-stone-200/90 bg-white/60 py-5">
+        <div class="max-w-5xl mx-auto px-6 flex items-center justify-between text-xs text-stone-500">
+            <div class="flex items-center gap-2">
+                <img src="{% static 'matching/logo.svg' %}" alt="" class="w-4 h-4 rounded">
+                <span class="font-semibold text-stone-700">NestMate UI</span>
+                <span>&middot;</span>
+                <span>{% bi "Pemilihan Teman Sekamar Asrama Universitas Indonesia" "Universitas Indonesia Dormitory Roommate Matching" %}</span>
+            </div>
+            <span>{% bi "Penempatan nomor kamar fisik dilakukan oleh Admin Asrama" "Physical room assignment is handled by Dorm Admin" %}</span>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    {% if user.is_authenticated %}
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-stone-200">
+            {% if user.is_staff and not user.profile %}
+                <div class="grid grid-cols-4 h-16 text-[11px] font-semibold">
+                    <a href="{% url 'admin_dashboard' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'admin_dashboard' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm10 8h8V11h-8v10zM3 21h8v-6H3v6zm10-12h8V3h-8v6z"/></svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="{% url 'admin_room_types' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'admin_room_types' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v11m0-4h18m0 4v-6a2 2 0 00-2-2H5a2 2 0 00-2 2m4-4V7a2 2 0 012-2h6a2 2 0 012 2v2"/></svg>
+                        <span>{% bi "Kamar" "Rooms" %}</span>
+                    </a>
+                    <a href="{% url 'admin_export_csv' %}" class="flex flex-col items-center justify-center gap-1 text-stone-400">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 18h16"/></svg>
+                        <span>CSV</span>
+                    </a>
+                    <a href="/admin/" class="flex flex-col items-center justify-center gap-1 text-stone-400">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            {% elif user.profile %}
+                <div class="grid grid-cols-4 h-16 text-[11px] font-semibold">
+                    <a href="{% url 'feed' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'feed' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+                        <span>{% bi "Feed" "Discover" %}</span>
+                    </a>
+                    <a href="{% url 'matches_list' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name in 'matches_list,pair_detail' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                        <span>{% bi "Pasangan" "Matches" %}</span>
+                    </a>
+                    <a href="{% url 'status_page' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'status_page' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
+                        <span>Status</span>
+                    </a>
+                    <a href="{% url 'survey' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'survey' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Survey</span>
+                    </a>
+                </div>
+            {% endif %}
+        </nav>
+    {% endif %}
+
+</body>
+</html>

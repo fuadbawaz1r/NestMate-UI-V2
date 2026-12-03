@@ -1,0 +1,20 @@
+{% load nestmate_extras %}
+<div class="bg-white rounded-2xl border-2 border-ink p-6 sm:p-10 text-center space-y-4">
+    <span class="inline-block px-3 py-1 rounded-md bg-ui-yellow text-ink text-xs font-extrabold uppercase tracking-[0.08em]">
+        {% bi "Mutual Match Terbentuk" "Mutual Match Created" %}
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-[-0.02em]">
+        {% bi "Kamu Match dengan" "You Matched with" %} {{ partner.full_name }}
+    </h2>
+    <p class="text-sm text-stone-600 max-w-lg mx-auto">
+        {% bi "Skor kompatibilitas kalian" "Your compatibility score is" %} <strong class="text-ink tabular-nums">{{ pair.score|floatformat:0 }}%</strong>.
+        {% bi "Identitas lengkap teman sekamarmu kini terbuka:" "Your roommate's full identity is now unlocked:" %}
+        NPM <strong class="text-ink tabular-nums">{{ partner.npm }}</strong> ({{ partner.user.email }}).
+    </p>
+    <div class="pt-2 flex flex-wrap justify-center gap-3">
+        <a href="{% url 'pair_detail' pair.id %}"
+           class="px-6 py-3 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800 transition">
+            {% bi "Pilih Tipe Kamar & Konfirmasi" "Choose Room Type & Confirm" %} &rarr;
+        </a>
+    </div>
+</div>
