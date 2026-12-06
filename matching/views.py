@@ -139,7 +139,7 @@ def sso_login_view(request):
     if not getattr(settings, 'SSO_ENABLED', True):
         messages.info(
             request,
-            'SSO UI sedang dinonaktifkan pada mode ini. Silakan login menggunakan akun demo.',
+            'SSO UI sedang dinonaktifkan sementara. Silakan masuk menggunakan akun @ui.ac.id.',
         )
         return redirect('login')
 

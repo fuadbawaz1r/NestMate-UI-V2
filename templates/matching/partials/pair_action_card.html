@@ -140,7 +140,7 @@
                                             {% if rt.remaining_rooms > 0 %}
                                                 {% bi "Sisa" "Left" %} {{ rt.remaining_rooms }} {% bi "kamar" "rooms" %}
                                             {% else %}
-                                                {% bi "Kuota penuh (0 sisa — Waitlist)" "Quota full (0 left — Waitlist)" %}
+                                                {% bi "Kuota penuh (0 sisa, Waitlist)" "Quota full (0 left, Waitlist)" %}
                                             {% endif %}
                                         </div>
                                     </div>
@@ -151,7 +151,7 @@
                 </div>
 
                 <button type="submit"
-                        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-ui-yellow text-ink font-extrabold text-sm hover:bg-ui-hover transition">
+                        class="malaka-pill w-full sm:w-auto px-6 py-3 bg-malaka-red text-white font-semibold text-sm">
                     {% if partner_agreed and not my_agreed %}
                         {% bi "Setuju / Ajukan Tipe Terpilih" "Agree / Propose Selected Type" %}
                     {% elif my_agreed %}

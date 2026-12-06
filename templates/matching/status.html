@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static nestmate_extras %}
 
-{% block title %}{% bi "Status Penempatan" "Placement Status" %} — NestMate UI{% endblock %}
+{% block title %}{% bi "Status Penempatan" "Placement Status" %} | NestMate UI{% endblock %}
 
 {% block content %}
 <div class="max-w-3xl mx-auto space-y-6">
@@ -9,9 +9,9 @@
     <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-stone-400">{% bi "Status Penempatan" "Placement Status" %}</p>
-                <h1 class="text-2xl font-extrabold text-ink tracking-[-0.02em] mt-0.5">{{ profile.full_name }}</h1>
-                <p class="text-sm text-stone-500 tabular-nums">NPM {{ profile.npm|default:"-" }} &middot; {{ profile.faculty }} ({{ profile.angkatan|default:"-" }})</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-malaka-red">{% bi "Status Penempatan" "Placement Status" %}</p>
+                <h1 class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-0.5 leading-tight">{{ profile.full_name }}</h1>
+                <p class="text-sm text-stone-500 tabular-nums mt-0.5">NPM {{ profile.npm|default:"-" }} &middot; {{ profile.faculty }} ({{ profile.angkatan|default:"-" }})</p>
             </div>
             <span class="px-3.5 py-1.5 rounded-md text-xs font-extrabold border {{ badge.1 }}">
                 {{ badge.0 }}
@@ -72,7 +72,7 @@
 
                 <div>
                     <a href="{% url 'pair_detail' active_pair.id %}"
-                       class="inline-block px-5 py-2.5 rounded-xl bg-ui-yellow text-ink font-extrabold text-sm hover:bg-ui-hover transition">
+                       class="malaka-pill inline-block px-6 py-2.5 bg-malaka-red text-white font-semibold text-sm">
                         {% bi "Kelola Detail Pasangan" "Manage Pair Details" %} &rarr;
                     </a>
                 </div>

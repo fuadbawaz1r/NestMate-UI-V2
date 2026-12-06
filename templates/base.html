@@ -1,29 +1,28 @@
 ﻿{% load static nestmate_extras %}
 <!DOCTYPE html>
-<html lang="{{ lang|default:'id' }}" class="scroll-smooth">
+<html lang="{{ lang|default:'id' }}" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}NestMate UI — {% bi "Teman Sekamar Asrama UI" "UI Dorm Roommate Matching" %}{% endblock %}</title>
+    <title>{% block title %}NestMate UI | {% bi "Teman Sekamar Asrama UI" "UI Dorm Roommate Matching" %}{% endblock %}</title>
     <link rel="icon" type="image/svg+xml" href="{% static 'matching/logo.svg' %}">
     <script>
         (function () {
             try {
                 var saved = localStorage.getItem('nestmate-theme');
-                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (saved === 'dark' || (!saved && prefersDark)) {
-                    document.documentElement.classList.add('dark');
-                    document.documentElement.dataset.theme = 'dark';
-                } else {
+                if (saved === 'light') {
                     document.documentElement.classList.remove('dark');
                     document.documentElement.dataset.theme = 'light';
+                } else {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.dataset.theme = 'dark';
                 }
             } catch (e) {}
         })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/htmx.org@1.9.12"></script>
     <script>
@@ -32,16 +31,24 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+                        serif: ['Crimson Text', 'Georgia', 'Cambria', 'serif'],
                     },
                     colors: {
-                        canvas: '#FAF9F6',
-                        ink: '#18181B',
+                        canvas: '#FCFCFC',
+                        ink: '#0A0A0A',
+                        malaka: {
+                            red: '#F2C200',
+                            hover: '#DDA900',
+                            gold: '#F2C200',
+                            amber: '#FFCE1A',
+                            surface: '#1B1B1B',
+                        },
                         ui: {
                             yellow: '#F2C200',
                             hover: '#DDA900',
                             tint: '#FDF6D8',
-                            bronze: '#7A5B00',
+                            bronze: '#8F6A00',
                         }
                     }
                 }
@@ -51,10 +58,6 @@
     <link rel="stylesheet" href="{% static 'matching/theme.css' %}">
     <script defer src="{% static 'matching/theme.js' %}"></script>
     <style>
-        body {
-            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
         .tabular-nums { font-variant-numeric: tabular-nums; }
         .htmx-indicator { display: none; }
         .htmx-request .htmx-indicator, .htmx-request.htmx-indicator { display: inline-flex; }
@@ -63,71 +66,87 @@
 <body class="bg-canvas text-ink min-h-screen flex flex-col pb-20 md:pb-0 selection:bg-ui-yellow selection:text-ink"
       hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 
-    <!-- Top Navbar -->
-    <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-stone-200/90">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <a href="{% url 'home' %}" class="flex items-center gap-2.5 group shrink-0">
-                <img src="{% static 'matching/logo.svg' %}" alt="Logo NestMate UI" class="w-9 h-9 rounded-[10px] shadow-xs group-hover:scale-[1.03] transition-transform">
-                <div class="leading-none">
-                    <span class="font-extrabold text-ink tracking-[-0.03em] text-[17px] block">
-                        NestMate <span class="text-ui-bronze">UI</span>
+    <!-- Malaka-Style Header with Hanging Bookmark Ribbon -->
+    <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4 relative">
+            <!-- Left: Hanging Bookmark Ribbon Logo -->
+            <a href="{% url 'home' %}" class="flex items-center gap-3 group shrink-0 relative z-20 self-start" aria-label="NestMate UI Home">
+                <div class="malaka-ribbon w-[56px] h-[78px] sm:w-[68px] sm:h-[96px] flex flex-col items-center justify-start pt-3 sm:pt-3.5 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 6 30 27" fill="none" class="w-10 h-10 sm:w-12 sm:h-12">
+                        <path d="M8 19.5L20 9.5L32 19.5" stroke="#F2C200" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 17.5V29.5H28V17.5" stroke="#FAFAFA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="17" cy="23.5" r="2.4" fill="#F2C200"/>
+                        <circle cx="23" cy="23.5" r="2.4" fill="#FAFAFA"/>
+                    </svg>
+                </div>
+                <div class="leading-none hidden sm:block self-center -mt-7">
+                    <span class="font-bold text-ink tracking-[-0.02em] text-[16px] block">
+                        NestMate <span class="text-malaka-red">UI</span>
                     </span>
-                    <span class="text-[11px] font-medium text-stone-500 hidden sm:block mt-0.5">{% bi "Asrama Universitas Indonesia" "Universitas Indonesia Dormitory" %}</span>
+                    <span class="text-[10px] font-medium uppercase tracking-[0.12em] text-stone-500 block mt-1">{% bi "Asrama UI" "UI Dormitory" %}</span>
                 </div>
             </a>
 
-            <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-1 text-[13px] font-semibold">
+            <!-- Center: Uppercase Dot-Separated Navigation (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-4 text-[12px] font-semibold uppercase tracking-[0.07em] absolute left-1/2 -translate-x-1/2">
                 {% if user.is_authenticated %}
                     {% if user.is_staff and not user.profile %}
-                        <a href="{% url 'admin_dashboard' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name == 'admin_dashboard' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Dashboard" "Dashboard" %}</a>
-                        <a href="{% url 'admin_room_types' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name == 'admin_room_types' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Tipe Kamar" "Room Types" %}</a>
-                        <a href="{% url 'admin_export_csv' %}" class="px-3.5 py-2 rounded-lg text-stone-600 hover:text-ink hover:bg-stone-200/60 transition">{% bi "Export CSV" "Export CSV" %}</a>
-                        <a href="/admin/" class="px-3.5 py-2 rounded-lg text-stone-600 hover:text-ink hover:bg-stone-200/60 transition">Django Admin</a>
+                        <a href="{% url 'admin_dashboard' %}" class="malaka-nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}text-ink is-active{% else %}text-stone-500 hover:text-ink{% endif %} transition">{% bi "Dashboard" "Dashboard" %}</a>
+                        <span class="text-stone-400 select-none">&bull;</span>
+                        <a href="{% url 'admin_room_types' %}" class="malaka-nav-link {% if request.resolver_match.url_name == 'admin_room_types' %}text-ink is-active{% else %}text-stone-500 hover:text-ink{% endif %} transition">{% bi "Tipe Kamar" "Room Types" %}</a>
+                        <span class="text-stone-400 select-none">&bull;</span>
+                        <a href="{% url 'admin_export_csv' %}" class="malaka-nav-link text-stone-500 hover:text-ink transition">Export CSV</a>
+                        <span class="text-stone-400 select-none">&bull;</span>
+                        <a href="/admin/" class="malaka-nav-link text-stone-500 hover:text-ink transition">Django Admin</a>
                     {% elif user.profile %}
-                        <a href="{% url 'feed' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name == 'feed' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Rekomendasi" "Discover" %}</a>
-                        <a href="{% url 'matches_list' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name in 'matches_list,pair_detail' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Pasangan" "Matches" %}</a>
-                        <a href="{% url 'status_page' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name == 'status_page' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Status" "Status" %}</a>
-                        <a href="{% url 'survey' %}" class="px-3.5 py-2 rounded-lg transition {% if request.resolver_match.url_name == 'survey' %}bg-ink text-white{% else %}text-stone-600 hover:text-ink hover:bg-stone-200/60{% endif %}">{% bi "Survey" "Survey" %}</a>
+                        <a href="{% url 'feed' %}" class="malaka-nav-link {% if request.resolver_match.url_name == 'feed' %}text-ink is-active{% else %}text-stone-500 hover:text-ink{% endif %} transition">{% bi "Rekomendasi" "Discover" %}</a>
+                        <span class="text-stone-400 select-none">&bull;</span>
+                        <a href="{% url 'matches_list' %}" class="malaka-nav-link {% if request.resolver_match.url_name in 'matches_list,pair_detail' %}text-ink is-active{% else %}text-stone-500 hover:text-ink{% endif %} transition">{% bi "Pasangan" "Matches" %}</a>
+                        <span class="text-stone-400 select-none">&bull;</span>
+                        <a href="{% url 'status_page' %}" class="malaka-nav-link {% if request.resolver_match.url_name == 'status_page' %}text-ink is-active{% else %}text-stone-500 hover:text-ink{% endif %} transition">{% bi "Status" "Status" %}</a>
+                        <span class="text-stone-400 select-none">&bull;</span>
+                        <a href="{% url 'survey' %}" class="malaka-nav-link {% if request.resolver_match.url_name == 'survey' %}text-ink is-active{% else %}text-stone-500 hover:text-ink{% endif %} transition">{% bi "Survey" "Survey" %}</a>
                         {% if user.is_staff %}
-                            <a href="{% url 'admin_dashboard' %}" class="px-3.5 py-2 rounded-lg text-ui-bronze bg-ui-tint hover:bg-ui-yellow/40 transition">Admin</a>
+                            <span class="text-stone-400 select-none">&bull;</span>
+                            <a href="{% url 'admin_dashboard' %}" class="malaka-nav-link text-malaka-red transition">Admin</a>
                         {% endif %}
                     {% endif %}
                 {% else %}
-                    <a href="{% url 'login' %}" class="px-3.5 py-2 rounded-lg text-stone-700 hover:bg-stone-200/60 transition">{% bi "Masuk" "Sign In" %}</a>
-                    <a href="{% url 'register' %}" class="px-4 py-2 rounded-lg bg-ink text-white font-bold hover:bg-stone-800 transition">{% bi "Daftar Akun" "Register" %}</a>
+                    <a href="{% url 'home' %}#eksplorasi" class="malaka-nav-link text-stone-600 hover:text-ink transition">{% bi "Eksplorasi" "Explore" %}</a>
+                    <span class="text-stone-400 select-none">&bull;</span>
+                    <a href="{% url 'home' %}#alur" class="malaka-nav-link text-stone-600 hover:text-ink transition">{% bi "Alur Penempatan" "Placement Flow" %}</a>
+                    <span class="text-stone-400 select-none">&bull;</span>
+                    <a href="{% url 'home' %}#faq" class="malaka-nav-link text-stone-600 hover:text-ink transition">FAQ</a>
                 {% endif %}
             </nav>
 
-            <!-- Language Switcher + Theme Toggle + User & Logout -->
-            <div class="flex items-center gap-2">
-                <!-- ID / EN Toggle -->
-                <div class="inline-flex items-center rounded-lg border border-stone-300 bg-white p-0.5 text-[11px] font-extrabold" role="group" aria-label="Language switch">
+            <!-- Right: Language Switcher + Glass Theme Toggle + Overlapping Pill CTAs -->
+            <div class="flex items-center gap-2 sm:gap-2.5 z-20">
+                <!-- ID / EN Pill Switcher -->
+                <div class="inline-flex items-center rounded-full border border-stone-300 bg-white/70 dark:bg-white/[0.06] dark:border-white/15 p-0.5 text-[11px] font-bold" role="group" aria-label="Language switch">
                     <a href="{% url 'set_language' 'id' %}?next={{ request.get_full_path|urlencode }}"
-                       class="px-2 py-1 rounded-md transition {% if lang != 'en' %}bg-ink text-ui-yellow{% else %}text-stone-500 hover:text-ink{% endif %}">
+                       class="px-2 py-0.5 rounded-full transition {% if lang != 'en' %}bg-malaka-red text-white{% else %}text-stone-500 hover:text-ink{% endif %}">
                         ID
                     </a>
                     <a href="{% url 'set_language' 'en' %}?next={{ request.get_full_path|urlencode }}"
-                       class="px-2 py-1 rounded-md transition {% if lang == 'en' %}bg-ink text-ui-yellow{% else %}text-stone-500 hover:text-ink{% endif %}">
+                       class="px-2 py-0.5 rounded-full transition {% if lang == 'en' %}bg-malaka-red text-white{% else %}text-stone-500 hover:text-ink{% endif %}">
                         EN
                     </a>
                 </div>
 
-                <!-- Dark / Light Mode Circular Reveal Toggle -->
+                <!-- Circular Glass Theme Toggle -->
                 <button type="button"
                         id="theme-toggle-btn"
                         data-label-dark="{% bi 'Aktifkan Mode Gelap' 'Switch to Dark Mode' %}"
                         data-label-light="{% bi 'Aktifkan Mode Terang' 'Switch to Light Mode' %}"
                         aria-label="{% bi 'Ubah tema' 'Toggle theme' %}"
-                        aria-pressed="false"
-                        class="relative w-8 h-8 rounded-lg border border-stone-300 bg-white text-ink hover:border-ink active:scale-95 transition flex items-center justify-center shrink-0">
-                    <!-- Sun icon (Light Mode) -->
+                        aria-pressed="true"
+                        class="relative w-9 h-9 rounded-full border border-stone-300 bg-white/70 dark:bg-white/[0.08] dark:border-white/15 backdrop-blur-sm text-ink hover:border-ink active:scale-95 transition flex items-center justify-center shrink-0">
                     <svg class="icon-sun w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="4"/>
                         <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
                     </svg>
-                    <!-- Moon icon (Dark Mode) -->
-                    <svg class="icon-moon w-4 h-4 text-ui-yellow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <svg class="icon-moon w-4 h-4 text-malaka-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
                     </svg>
                 </button>
@@ -138,19 +157,25 @@
                         {% if user.profile %}
                             <span class="text-stone-500 tabular-nums">{{ user.profile.npm|default:"-" }}</span>
                         {% else %}
-                            <span class="text-ui-bronze font-semibold">{% bi "Admin Asrama" "Dorm Admin" %}</span>
+                            <span class="text-malaka-red font-semibold">{% bi "Admin Asrama" "Dorm Admin" %}</span>
                         {% endif %}
                     </div>
                     <form method="post" action="{% url 'logout' %}">
                         {% csrf_token %}
-                        <button type="submit" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 hover:text-ink transition">
+                        <button type="submit" class="malaka-pill px-4 py-1.5 text-xs font-semibold border border-stone-300 dark:border-white/20 bg-transparent text-ink hover:bg-stone-100 transition">
                             {% bi "Keluar" "Sign Out" %}
                         </button>
                     </form>
                 {% else %}
-                    <a href="{% url 'login' %}" class="md:hidden px-3 py-1.5 text-xs font-bold rounded-lg bg-ink text-white">
-                        {% bi "Masuk" "Sign In" %}
-                    </a>
+                    <!-- Signature Malaka Overlapping Pill Buttons -->
+                    <div class="inline-flex items-center">
+                        <a href="{% url 'login' %}" class="malaka-pill relative z-20 -mr-3 px-4 sm:px-5 py-1.5 sm:py-2 bg-malaka-red text-white text-xs sm:text-[13px] font-semibold shadow-sm">
+                            {% bi "Masuk" "Sign In" %}
+                        </a>
+                        <a href="{% url 'register' %}" class="malaka-pill relative z-10 pl-6 sm:pl-7 pr-4 sm:pr-5 py-1.5 sm:py-2 border border-stone-300 dark:border-white/25 bg-canvas/80 text-ink text-xs sm:text-[13px] font-medium hover:border-ink">
+                            {% bi "Daftar" "Register" %}
+                        </a>
+                    </div>
                 {% endif %}
             </div>
         </div>
@@ -158,7 +183,7 @@
 
     <!-- Flash Messages -->
     {% if messages %}
-        <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-4 space-y-2">
+        <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-10 pt-5 space-y-2 relative z-30">
             {% for message in messages %}
                 <div class="rounded-xl px-4 py-3 text-sm font-medium border flex items-center gap-2.5
                     {% if 'error' in message.tags %}bg-rose-50 text-rose-900 border-rose-200
@@ -176,21 +201,75 @@
         </div>
     {% endif %}
 
+    <!-- Optional Full-Bleed Hero Slot (used by homepage) -->
+    {% block full_bleed %}{% endblock %}
+
     <!-- Main Content -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12">
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Footer (desktop) -->
-    <footer class="hidden md:block border-t border-stone-200/90 bg-white/60 py-5">
-        <div class="max-w-5xl mx-auto px-6 flex items-center justify-between text-xs text-stone-500">
-            <div class="flex items-center gap-2">
-                <img src="{% static 'matching/logo.svg' %}" alt="" class="w-4 h-4 rounded">
-                <span class="font-semibold text-stone-700">NestMate UI</span>
-                <span>&middot;</span>
-                <span>{% bi "Pemilihan Teman Sekamar Asrama Universitas Indonesia" "Universitas Indonesia Dormitory Roommate Matching" %}</span>
+    <!-- Malaka-Style Editorial Footer with Oversized Watermark -->
+    <footer class="hidden md:block border-t border-stone-200/80 bg-canvas pt-12 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="grid grid-cols-12 gap-8 pb-8">
+                <!-- Brand Column -->
+                <div class="col-span-4 flex flex-col justify-between min-h-[160px]">
+                    <div class="flex items-center gap-3">
+                        <img src="{% static 'matching/logo.svg' %}" alt="NestMate UI" class="w-9 h-9 rounded-lg">
+                        <div>
+                            <p class="font-bold text-ink text-sm">NestMate UI</p>
+                            <p class="text-xs text-stone-500">{% bi "Asrama Universitas Indonesia" "Universitas Indonesia Dormitory" %}</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-stone-500 mt-6">
+                        &copy; Copyright NestMate UI, 2026.
+                    </p>
+                </div>
+
+                <!-- Navigation Column -->
+                <div class="col-span-3 space-y-2.5 text-xs">
+                    <p class="font-semibold text-ink text-[13px] mb-3">{% bi "Navigasi" "Navigation" %}</p>
+                    <ul class="space-y-2 text-stone-500">
+                        <li><a href="{% url 'home' %}#eksplorasi" class="hover:text-ink transition">{% bi "Eksplorasi Kamar" "Explore Rooms" %}</a></li>
+                        <li><a href="{% url 'home' %}#alur" class="hover:text-ink transition">{% bi "Alur Penempatan" "Placement Flow" %}</a></li>
+                        <li><a href="{% url 'home' %}#faq" class="hover:text-ink transition">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Account Column -->
+                <div class="col-span-2 space-y-2.5 text-xs">
+                    <p class="font-semibold text-ink text-[13px] mb-3">{% bi "Akun" "Account" %}</p>
+                    <ul class="space-y-2 text-stone-500">
+                        {% if user.is_authenticated %}
+                            {% if user.profile %}
+                                <li><a href="{% url 'feed' %}" class="hover:text-ink transition">{% bi "Rekomendasi" "Discover" %}</a></li>
+                                <li><a href="{% url 'matches_list' %}" class="hover:text-ink transition">{% bi "Pasangan" "Matches" %}</a></li>
+                                <li><a href="{% url 'status_page' %}" class="hover:text-ink transition">{% bi "Status" "Status" %}</a></li>
+                            {% else %}
+                                <li><a href="{% url 'admin_dashboard' %}" class="hover:text-ink transition">Dashboard</a></li>
+                                <li><a href="{% url 'admin_room_types' %}" class="hover:text-ink transition">{% bi "Tipe Kamar" "Room Types" %}</a></li>
+                            {% endif %}
+                        {% else %}
+                            <li><a href="{% url 'login' %}" class="hover:text-ink transition">{% bi "Masuk SSO UI" "Sign In SSO UI" %}</a></li>
+                            <li><a href="{% url 'register' %}" class="hover:text-ink transition">{% bi "Daftar Akun" "Register" %}</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <!-- Notice Column -->
+                <div class="col-span-3 space-y-2.5 text-xs">
+                    <p class="font-semibold text-ink text-[13px] mb-3">{% bi "Informasi Asrama" "Dormitory Notice" %}</p>
+                    <p class="text-stone-500 leading-relaxed">
+                        {% bi "Pencocokan teman sekamar dilakukan secara transparan berbasis gaya hidup. Penempatan nomor kamar fisik ditetapkan oleh Admin Asrama UI." "Roommate matching is conducted transparently based on lifestyle compatibility. Physical room numbers are assigned by UI Dorm Admin." %}
+                    </p>
+                </div>
             </div>
-            <span>{% bi "Penempatan nomor kamar fisik dilakukan oleh Admin Asrama" "Physical room assignment is handled by Dorm Admin" %}</span>
+
+            <!-- Massive Oversized Editorial Serif Watermark -->
+            <div class="text-center pt-2 -mb-3 sm:-mb-5">
+                <span class="malaka-watermark block font-normal">NestMate</span>
+            </div>
         </div>
     </footer>
 
@@ -199,11 +278,11 @@
         <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-stone-200">
             {% if user.is_staff and not user.profile %}
                 <div class="grid grid-cols-4 h-16 text-[11px] font-semibold">
-                    <a href="{% url 'admin_dashboard' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'admin_dashboard' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                    <a href="{% url 'admin_dashboard' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'admin_dashboard' %}text-malaka-red font-bold{% else %}text-stone-400{% endif %}">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm10 8h8V11h-8v10zM3 21h8v-6H3v6zm10-12h8V3h-8v6z"/></svg>
                         <span>Dashboard</span>
                     </a>
-                    <a href="{% url 'admin_room_types' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'admin_room_types' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                    <a href="{% url 'admin_room_types' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'admin_room_types' %}text-malaka-red font-bold{% else %}text-stone-400{% endif %}">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v11m0-4h18m0 4v-6a2 2 0 00-2-2H5a2 2 0 00-2 2m4-4V7a2 2 0 012-2h6a2 2 0 012 2v2"/></svg>
                         <span>{% bi "Kamar" "Rooms" %}</span>
                     </a>
@@ -218,19 +297,19 @@
                 </div>
             {% elif user.profile %}
                 <div class="grid grid-cols-4 h-16 text-[11px] font-semibold">
-                    <a href="{% url 'feed' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'feed' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                    <a href="{% url 'feed' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'feed' %}text-malaka-red font-bold{% else %}text-stone-400{% endif %}">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
                         <span>{% bi "Feed" "Discover" %}</span>
                     </a>
-                    <a href="{% url 'matches_list' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name in 'matches_list,pair_detail' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                    <a href="{% url 'matches_list' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name in 'matches_list,pair_detail' %}text-malaka-red font-bold{% else %}text-stone-400{% endif %}">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
                         <span>{% bi "Pasangan" "Matches" %}</span>
                     </a>
-                    <a href="{% url 'status_page' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'status_page' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                    <a href="{% url 'status_page' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'status_page' %}text-malaka-red font-bold{% else %}text-stone-400{% endif %}">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
                         <span>Status</span>
                     </a>
-                    <a href="{% url 'survey' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'survey' %}text-ink font-bold{% else %}text-stone-400{% endif %}">
+                    <a href="{% url 'survey' %}" class="flex flex-col items-center justify-center gap-1 {% if request.resolver_match.url_name == 'survey' %}text-malaka-red font-bold{% else %}text-stone-400{% endif %}">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         <span>Survey</span>
                     </a>

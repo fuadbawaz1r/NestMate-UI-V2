@@ -1,12 +1,12 @@
 ﻿{% extends 'base.html' %}
 {% load nestmate_extras %}
 
-{% block title %}{% if request_path %}404{% else %}{{ status_code|default:"Error" }}{% endif %} — NestMate UI{% endblock %}
+{% block title %}{% if request_path %}404{% else %}{{ status_code|default:"Error" }}{% endif %} | NestMate UI{% endblock %}
 
 {% block content %}
 <div class="max-w-md mx-auto bg-white rounded-2xl border border-stone-200 p-8 text-center space-y-4">
-    <p class="text-5xl font-extrabold text-ui-bronze tabular-nums tracking-[-0.03em]">{% if status_code == 404 or request_path %}404{% else %}{{ status_code|default:"403" }}{% endif %}</p>
-    <h1 class="text-lg font-extrabold text-ink">
+    <p class="font-serif text-6xl font-medium text-malaka-red tabular-nums">{% if status_code == 404 or request_path %}404{% else %}{{ status_code|default:"403" }}{% endif %}</p>
+    <h1 class="font-serif text-2xl font-medium text-ink">
         {% if status_code == 404 or request_path %}{% bi "Halaman Tidak Ditemukan" "Page Not Found" %}{% else %}{% bi "Akses Ditolak" "Access Denied" %}{% endif %}
     </h1>
     {% if detail %}
@@ -14,7 +14,7 @@
     {% else %}
         <p class="text-sm text-stone-500">{% bi "Halaman yang kamu cari tidak tersedia." "The page you are looking for is unavailable." %}</p>
     {% endif %}
-    <a href="{% url 'home' %}" class="inline-block px-5 py-2.5 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800 transition">
+    <a href="{% url 'home' %}" class="malaka-pill inline-block px-6 py-2.5 bg-malaka-red text-white font-semibold text-sm">
         {% bi "Kembali ke Beranda" "Back to Home" %}
     </a>
 </div>

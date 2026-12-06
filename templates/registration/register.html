@@ -1,15 +1,15 @@
 ﻿{% extends 'base.html' %}
 {% load static nestmate_extras %}
 
-{% block title %}{% bi "Daftar Mahasiswa" "Student Registration" %} — NestMate UI{% endblock %}
+{% block title %}{% bi "Daftar Mahasiswa" "Student Registration" %} | NestMate UI{% endblock %}
 
 {% block content %}
 <div class="max-w-lg mx-auto bg-white rounded-2xl border border-stone-200 p-6 sm:p-8">
     <div class="flex items-center gap-3 mb-6">
         <img src="{% static 'matching/logo.svg' %}" alt="NestMate UI" class="w-10 h-10 rounded-xl">
         <div>
-            <h1 class="text-xl font-extrabold text-ink tracking-[-0.02em]">{% bi "Buat Akun NestMate UI" "Create NestMate UI Account" %}</h1>
-            <p class="text-xs text-stone-500">{% bi "Wajib menggunakan email resmi berakhiran @ui.ac.id." "Must use an official @ui.ac.id email address." %}</p>
+            <h1 class="font-serif text-2xl sm:text-3xl font-medium text-ink leading-tight">{% bi "Buat Akun NestMate UI" "Create NestMate UI Account" %}</h1>
+            <p class="text-xs text-stone-500 mt-0.5">{% bi "Wajib menggunakan email resmi berakhiran @ui.ac.id." "Must use an official @ui.ac.id email address." %}</p>
         </div>
     </div>
 
@@ -43,14 +43,14 @@
         {% endfor %}
 
         <button type="submit"
-                class="w-full py-3 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800 transition mt-2">
+                class="malaka-pill w-full py-3 bg-malaka-red text-white font-semibold text-sm mt-2">
             {% bi "Daftar & Lanjut ke Survey" "Register & Continue to Survey" %}
         </button>
     </form>
 
     <p class="text-center text-xs text-stone-600 mt-5">
         {% bi "Sudah terdaftar?" "Already registered?" %}
-        <a href="{% url 'login' %}" class="font-bold text-ink underline decoration-ui-yellow decoration-2 underline-offset-2">{% bi "Masuk di sini" "Sign in here" %}</a>
+        <a href="{% url 'login' %}" class="font-bold text-ink underline decoration-malaka-red decoration-2 underline-offset-2">{% bi "Masuk di sini" "Sign in here" %}</a>
     </p>
 </div>
 {% endblock %}

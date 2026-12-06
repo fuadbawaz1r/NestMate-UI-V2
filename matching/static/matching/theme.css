@@ -1,70 +1,356 @@
-/* NestMate UI — Design Tokens (Light & Dark Mode) + Circular Reveal View Transitions */
+/* NestMate UI — Malaka Books Editorial Design System (Dark Default + Light Mode) */
 
 :root {
-    --bg-canvas: #FAF9F6;
+    --bg-canvas: #FCFCFC;
     --bg-surface: #FFFFFF;
-    --bg-surface-elevated: #FFFFFF;
-    --bg-subtle: #F5F5F4;
-    --bg-header: rgba(250, 249, 246, 0.9);
-    --bg-mobile-nav: rgba(255, 255, 255, 0.95);
-    --border-color: #E7E5E4;
-    --border-strong: #D6D3D1;
-    --border-subtle: #F5F5F4;
-    --text-ink: #18181B;
-    --text-secondary: #57534E;
-    --text-muted: #78716C;
-    --text-faint: #A8A29E;
-    --ui-yellow: #F2C200;
-    --ui-hover: #DDA900;
-    --ui-tint: #FDF6D8;
-    --ui-bronze: #7A5B00;
-    --btn-primary-bg: #18181B;
-    --btn-primary-text: #FFFFFF;
-    --btn-primary-hover: #27272A;
-    --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
+    --bg-surface-elevated: #F5F5F5;
+    --bg-subtle: #F5F5F5;
+    --bg-well: #F4F4F4;
+    --bg-header: rgba(252, 252, 252, 0.88);
+    --bg-mobile-nav: rgba(252, 252, 252, 0.96);
+    --border-color: #E5E5E5;
+    --border-strong: #D4D4D4;
+    --border-subtle: #F0F0F0;
+    --text-ink: #0A0A0A;
+    --text-secondary: #525252;
+    --text-muted: #737373;
+    --text-faint: #A1A1A1;
+    --malaka-red: #F2C200;
+    --malaka-red-hover: #DDA900;
+    --malaka-gold: #F2C200;
+    --malaka-amber: #FFCE1A;
+    --malaka-amber-tint: rgba(242, 194, 0, 0.16);
+    --malaka-bronze: #8F6A00;
+    --btn-primary-bg: #F2C200;
+    --btn-primary-text: #0A0A0A;
+    --btn-primary-hover: #DDA900;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
     color-scheme: light;
 }
 
 html.dark {
-    --bg-canvas: #111110;
-    --bg-surface: #1C1B19;
-    --bg-surface-elevated: #23221F;
-    --bg-subtle: #262522;
-    --bg-header: rgba(17, 17, 16, 0.88);
-    --bg-mobile-nav: rgba(24, 23, 21, 0.96);
-    --border-color: #2E2C28;
-    --border-strong: #44403C;
-    --border-subtle: #252420;
-    --text-ink: #FAF9F6;
-    --text-secondary: #D6D3D1;
-    --text-muted: #A8A29E;
-    --text-faint: #78716C;
-    --ui-yellow: #F2C200;
-    --ui-hover: #FFCE1A;
-    --ui-tint: rgba(242, 194, 0, 0.14);
-    --ui-bronze: #F7D046;
-    --btn-primary-bg: #FAF9F6;
-    --btn-primary-text: #18181B;
-    --btn-primary-hover: #E7E5E4;
-    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --bg-canvas: #101010;
+    --bg-surface: #181818;
+    --bg-surface-elevated: #1B1B1B;
+    --bg-subtle: #262626;
+    --bg-well: #151515;
+    --bg-header: rgba(16, 16, 16, 0.86);
+    --bg-mobile-nav: rgba(16, 16, 16, 0.96);
+    --border-color: #262626;
+    --border-strong: #3A3A3A;
+    --border-subtle: #1F1F1F;
+    --text-ink: #FAFAFA;
+    --text-secondary: #D4D4D4;
+    --text-muted: #A1A1A1;
+    --text-faint: #737373;
+    --malaka-red: #F2C200;
+    --malaka-red-hover: #FFD426;
+    --malaka-gold: #F2C200;
+    --malaka-amber: #FFD426;
+    --malaka-amber-tint: rgba(242, 194, 0, 0.14);
+    --malaka-bronze: #F2C200;
+    --btn-primary-bg: #F2C200;
+    --btn-primary-text: #0A0A0A;
+    --btn-primary-hover: #FFD426;
+    --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.35);
     color-scheme: dark;
 }
 
-/* Base surface */
 html,
 body {
     background-color: var(--bg-canvas);
     color: var(--text-ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Prevent element-level transitions during View Transition snapshot capture */
+.font-editorial {
+    font-family: 'Crimson Text', Georgia, Cambria, serif;
+}
+
+/* ==================== MALAKA BOOKS SIGNATURE ELEMENTS ==================== */
+
+/* Hanging Bookmark Ribbon Logo */
+.malaka-ribbon {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+    background-color: #1B1B1B;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.malaka-ribbon:hover {
+    transform: translateY(3px);
+}
+
+/* Animated Nav Link Underline */
+.malaka-nav-link {
+    position: relative;
+    letter-spacing: 0.05em;
+}
+
+.malaka-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1.5px;
+    background-color: var(--malaka-red);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s cubic-bezier(0.625, 0.05, 0, 1);
+}
+
+html.dark .malaka-nav-link::after {
+    background-color: #FAFAFA;
+}
+
+.malaka-nav-link:hover::after,
+.malaka-nav-link.is-active::after {
+    transform: scaleX(1);
+}
+
+/* Malaka Pill Button Micro-interaction */
+.malaka-pill {
+    border-radius: 9999px;
+    transition: transform 0.45s cubic-bezier(0.625, 0.05, 0, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.malaka-pill:hover {
+    transform: scale(0.97);
+}
+
+.malaka-pill:active {
+    transform: scale(0.94);
+}
+
+/* Gradient Hairline Divider */
+.malaka-divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(229, 229, 229, 0), #D4D4D4 20%, #D4D4D4 80%, rgba(229, 229, 229, 0));
+}
+
+html.dark .malaka-divider {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.18) 20%, rgba(255, 255, 255, 0.18) 80%, rgba(255, 255, 255, 0));
+}
+
+/* Diamond-capped Horizontal Divider */
+.malaka-diamond-divider {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.malaka-diamond-divider .diamond {
+    width: 7px;
+    height: 7px;
+    border: 1px solid #C4C4C4;
+    flex-shrink: 0;
+}
+
+html.dark .malaka-diamond-divider .diamond {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.malaka-diamond-divider .line {
+    height: 1px;
+    flex: 1;
+    background-color: #D4D4D4;
+}
+
+html.dark .malaka-diamond-divider .line {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Ticket-Stub Card (Malaka Membership Card Anatomy) */
+.malaka-ticket {
+    position: relative;
+    background-color: #F5F5F5;
+    border: 1px solid #E5E5E5;
+    border-radius: 1rem;
+    transition: box-shadow 0.35s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+html.dark .malaka-ticket {
+    background-color: #1B1B1B;
+    border-color: #2A2A2A;
+}
+
+html.dark .malaka-ticket:hover {
+    box-shadow: 0 -30px 100px -30px rgba(255, 255, 255, 0.16) inset;
+    border-color: #3D3D3D;
+}
+
+.malaka-ticket:hover {
+    border-color: #C7C7C7;
+}
+
+.malaka-ticket-seam {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 1.25rem calc(-1.5rem - 1px);
+}
+
+.malaka-floating-badge {
+    background-color: #FFFFFF !important;
+    color: #0A0A0A !important;
+    border: 1px solid #E5E5E5 !important;
+}
+
+.malaka-ticket-notch {
+    width: 12px;
+    height: 22px;
+    background-color: var(--bg-canvas);
+    border: 1px solid #E5E5E5;
+    flex-shrink: 0;
+}
+
+html.dark .malaka-ticket-notch {
+    border-color: #2A2A2A;
+}
+
+.malaka-ticket-notch.left {
+    border-left: 0;
+    border-radius: 0 999px 999px 0;
+}
+
+.malaka-ticket-notch.right {
+    border-right: 0;
+    border-radius: 999px 0 0 999px;
+}
+
+.malaka-ticket-dashes {
+    flex: 1;
+    border-top: 1px dashed #D4D4D4;
+    margin: 0 0.5rem;
+}
+
+html.dark .malaka-ticket-dashes {
+    border-top-color: #333333;
+}
+
+/* Clean Architectural Room Photo Frame */
+.malaka-room-frame {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+html.dark .malaka-room-frame {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.group:hover .malaka-room-frame {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+}
+
+html.dark .group:hover .malaka-room-frame {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Underlined Filter Bar */
+.malaka-filter-field {
+    position: relative;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+html.dark .malaka-filter-field {
+    border-bottom-color: #2A2A2A;
+}
+
+.malaka-filter-field::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1.5px;
+    background-color: var(--malaka-red);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s cubic-bezier(0.625, 0.05, 0, 1);
+}
+
+html.dark .malaka-filter-field::after {
+    background-color: #FAFAFA;
+}
+
+.malaka-filter-field:hover::after,
+.malaka-filter-field:focus-within::after {
+    transform: scaleX(1);
+}
+
+/* Light-Mode Editorial Hero Backdrop (Warm Ivory & Soft UI Gold Glow) */
+.malaka-hero-bg {
+    background:
+        radial-gradient(ellipse 75% 55% at 50% 0%, rgba(242, 194, 0, 0.18), transparent 68%),
+        linear-gradient(180deg, #F8F3E1 0%, #FAF8F1 55%, #FCFCFC 100%);
+}
+
+html.dark .malaka-hero-bg {
+    background:
+        radial-gradient(ellipse 75% 50% at 50% 0%, rgba(242, 194, 0, 0.08), transparent 68%),
+        #101010;
+}
+
+/* Oversized Footer Watermark */
+.malaka-watermark {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: clamp(68px, 16vw, 240px);
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    color: rgba(10, 10, 10, 0.06);
+    user-select: none;
+    pointer-events: none;
+}
+
+html.dark .malaka-watermark {
+    color: rgba(255, 255, 255, 0.075);
+}
+
+/* FAQ Accordion Item */
+.malaka-faq-item {
+    border-bottom: 1px solid #E5E5E5;
+    transition: padding 0.25s ease-out;
+}
+
+html.dark .malaka-faq-item {
+    border-bottom-color: #262626;
+}
+
+@media (min-width: 768px) {
+    .malaka-faq-item:hover,
+    .malaka-faq-item[open] {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+.malaka-faq-item summary {
+    list-style: none;
+}
+
+.malaka-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.malaka-faq-item[open] .faq-plus {
+    transform: rotate(45deg);
+}
+
+/* ==================== CIRCULAR REVEAL VIEW TRANSITIONS ==================== */
+
 html.theme-transitioning *,
 html.theme-transitioning *::before,
 html.theme-transitioning *::after {
     transition: none !important;
 }
 
-/* View Transitions API — Circular Reveal Layering */
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;
@@ -85,7 +371,6 @@ html.theme-to-light::view-transition-new(root) {
     z-index: 1;
 }
 
-/* Fallback overlay for browsers without View Transitions API */
 .theme-reveal-fallback {
     position: fixed;
     inset: 0;
@@ -93,7 +378,6 @@ html.theme-to-light::view-transition-new(root) {
     pointer-events: none;
 }
 
-/* Theme toggle button icon transitions */
 #theme-toggle-btn .icon-sun,
 #theme-toggle-btn .icon-moon {
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
@@ -120,11 +404,11 @@ html.dark #theme-toggle-btn .icon-moon {
 }
 
 /* ==================== DARK MODE TOKEN MAPPING ==================== */
-/* Consistent coverage across all existing Tailwind utility classes without altering layout */
 
 html.dark .bg-canvas,
 html.dark .bg-canvas\/40,
-html.dark .bg-canvas\/70 {
+html.dark .bg-canvas\/70,
+html.dark .bg-canvas\/80 {
     background-color: var(--bg-canvas) !important;
 }
 
@@ -153,7 +437,7 @@ html.dark .hover\:bg-stone-50:hover,
 html.dark .hover\:bg-stone-100:hover,
 html.dark .hover\:bg-stone-200\/60:hover,
 html.dark .hover\:bg-canvas\/70:hover {
-    background-color: #2C2A26 !important;
+    background-color: #242424 !important;
 }
 
 /* Borders & Dividers */
@@ -172,12 +456,12 @@ html.dark .border-stone-300 {
 }
 
 html.dark .border-ink {
-    border-color: #F2C200 !important;
+    border-color: #FAFAFA !important;
 }
 
 html.dark .hover\:border-ink:hover,
 html.dark .hover\:border-stone-400:hover {
-    border-color: #78716C !important;
+    border-color: #525252 !important;
 }
 
 html.dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]) {
@@ -216,57 +500,87 @@ html.dark .hover\:text-ink:hover {
 html.dark .bg-ui-tint,
 html.dark .bg-ui-tint\/70,
 html.dark .bg-ui-tint\/50 {
-    background-color: var(--ui-tint) !important;
+    background-color: var(--malaka-amber-tint) !important;
 }
 
 html.dark .text-ui-bronze {
-    color: var(--ui-bronze) !important;
+    color: var(--malaka-amber) !important;
 }
 
 html.dark .bg-ui-yellow {
-    background-color: var(--ui-yellow) !important;
-    color: #18181B !important;
+    background-color: var(--malaka-gold) !important;
+    color: #0A0A0A !important;
 }
 
 html.dark .bg-ui-yellow.text-ink,
 html.dark .peer:checked ~ .peer-checked\:bg-ink {
-    color: #18181B;
+    color: #0A0A0A;
 }
 
-/* Primary dark buttons / pills (bg-ink text-white) -> inverted high-contrast in dark mode.
-   Hanya untuk elemen interaktif; kotak informasi (div) tetap gelap agar teks di dalamnya terbaca. */
+/* UI Yellow CTA buttons (replaces Malaka Red for Universitas Indonesia identity) */
+.bg-malaka-red {
+    background-color: #F2C200 !important;
+    color: #0A0A0A !important;
+    font-weight: 700;
+}
+
+.bg-malaka-red:hover,
+.hover\:bg-malaka-hover:hover {
+    background-color: #DDA900 !important;
+}
+
+html.dark .bg-malaka-red:hover,
+html.dark .hover\:bg-malaka-hover:hover {
+    background-color: #FFD426 !important;
+}
+
+.text-malaka-red {
+    color: #8F6A00 !important;
+}
+
+html.dark .text-malaka-red {
+    color: #F2C200 !important;
+}
+
+.group:hover .group-hover\:text-malaka-red {
+    color: #8F6A00 !important;
+}
+
+html.dark .group:hover .group-hover\:text-malaka-red {
+    color: #F2C200 !important;
+}
+
+/* Primary dark buttons / pills (bg-ink text-white) -> inverted high-contrast in dark mode */
 html.dark a.bg-ink.text-white,
 html.dark button.bg-ink.text-white {
-    background-color: var(--btn-primary-bg) !important;
-    color: var(--btn-primary-text) !important;
+    background-color: #FAFAFA !important;
+    color: #101010 !important;
 }
 
 html.dark a.bg-ink.text-white:hover,
 html.dark button.bg-ink.text-white:hover {
-    background-color: var(--btn-primary-hover) !important;
+    background-color: #E5E5E5 !important;
 }
 
-/* Kotak informasi gelap (mis. penempatan kamar fisik) di dark mode */
 html.dark div.bg-ink {
-    background-color: #262522 !important;
-    color: #FAF9F6 !important;
+    background-color: #1B1B1B !important;
+    color: #FAFAFA !important;
     border: 1px solid var(--border-strong);
 }
 
 html.dark .text-white {
-    color: #FAF9F6;
+    color: #FAFAFA;
 }
 
 html.dark a.bg-ink.text-white .text-ui-yellow,
 html.dark button.bg-ink.text-white .text-ui-yellow {
-    color: #B45309 !important;
+    color: #8F6A00 !important;
 }
 
-/* Dark badges/boxes that have yellow text on ink stay deep elevated charcoal with bright yellow text */
 html.dark .bg-ink.text-ui-yellow,
 html.dark .bg-ink\/85.text-ui-yellow,
 html.dark .peer:checked ~ .peer-checked\:bg-ink.peer-checked\:text-ui-yellow {
-    background-color: #262522 !important;
+    background-color: #262626 !important;
     color: #F2C200 !important;
     border-color: #F2C200 !important;
 }
@@ -296,43 +610,43 @@ html.dark .text-emerald-700 {
 }
 
 html.dark .bg-rose-50 {
-    background-color: rgba(244, 63, 94, 0.13) !important;
+    background-color: rgba(225, 26, 33, 0.14) !important;
 }
 html.dark .border-rose-200,
 html.dark .border-rose-300 {
-    border-color: rgba(244, 63, 94, 0.35) !important;
+    border-color: rgba(225, 26, 33, 0.38) !important;
 }
 html.dark .text-rose-900,
 html.dark .text-rose-800,
 html.dark .text-rose-700,
 html.dark .hover\:text-rose-800:hover {
-    color: #FDA4AF !important;
+    color: #FCA5A5 !important;
 }
 
 html.dark .hover\:bg-rose-50:hover,
 html.dark .hover\:bg-rose-100:hover {
-    background-color: rgba(244, 63, 94, 0.2) !important;
+    background-color: rgba(225, 26, 33, 0.22) !important;
 }
 html.dark .hover\:border-rose-300:hover {
-    border-color: rgba(244, 63, 94, 0.5) !important;
+    border-color: rgba(225, 26, 33, 0.55) !important;
 }
 html.dark .hover\:bg-emerald-800:hover {
     background-color: #047857 !important;
 }
 
 html.dark .bg-amber-50 {
-    background-color: rgba(245, 158, 11, 0.14) !important;
+    background-color: rgba(254, 207, 58, 0.12) !important;
 }
 html.dark .border-amber-300,
 html.dark .border-amber-300\/80,
 html.dark .border-amber-300\/70 {
-    border-color: rgba(245, 158, 11, 0.38) !important;
+    border-color: rgba(254, 207, 58, 0.35) !important;
 }
 html.dark .text-amber-950,
 html.dark .text-amber-900,
 html.dark .text-amber-800,
 html.dark .text-amber-700 {
-    color: #FCD34D !important;
+    color: #FECF3A !important;
 }
 
 html.dark .bg-sky-50 {
@@ -346,34 +660,34 @@ html.dark .text-sky-800 {
     color: #7DD3FC !important;
 }
 
-/* Form controls (inputs, selects, options, disabled states) */
+/* Form controls */
 html.dark input[type="text"],
 html.dark input[type="email"],
 html.dark input[type="password"],
 html.dark input[type="number"],
 html.dark select,
 html.dark textarea {
-    background-color: var(--bg-subtle) !important;
+    background-color: #161616 !important;
     color: var(--text-ink) !important;
     border-color: var(--border-strong) !important;
 }
 
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-    color: #78716C !important;
+    color: #737373 !important;
 }
 
 html.dark input:focus,
 html.dark select:focus,
 html.dark textarea:focus {
-    background-color: #1F1E1B !important;
+    background-color: #1C1C1C !important;
     border-color: #F2C200 !important;
 }
 
 html.dark input:disabled,
 html.dark select:disabled {
-    background-color: #181715 !important;
-    color: #78716C !important;
+    background-color: #141414 !important;
+    color: #737373 !important;
 }
 
 html.dark code {
@@ -381,14 +695,10 @@ html.dark code {
     color: var(--text-ink);
 }
 
-/* Titik indikator pada pesan flash (span.bg-ink) harus terlihat di dark mode */
 html.dark span.bg-ink:empty {
     background-color: #F2C200 !important;
 }
 
-
-/* Hover tombol primer (bg-ink) di dark mode */
 html.dark .hover\:bg-stone-800:hover {
-    background-color: var(--btn-primary-hover) !important;
+    background-color: #E5E5E5 !important;
 }
-

@@ -1,7 +1,7 @@
 ﻿{% extends 'base.html' %}
 {% load static nestmate_extras %}
 
-{% block title %}{% bi "Masuk" "Sign In" %} — NestMate UI{% endblock %}
+{% block title %}{% bi "Masuk" "Sign In" %} | NestMate UI{% endblock %}
 
 {% block content %}
 <div class="max-w-md mx-auto space-y-5">
@@ -9,16 +9,16 @@
         <div class="flex items-center gap-3">
             <img src="{% static 'matching/logo.svg' %}" alt="NestMate UI" class="w-10 h-10 rounded-xl">
             <div>
-                <h1 class="text-xl font-extrabold text-ink tracking-[-0.02em]">{% bi "Masuk ke NestMate UI" "Sign In to NestMate UI" %}</h1>
-                <p class="text-xs text-stone-500">{% bi "SSO Universitas Indonesia atau akun mode demo." "Universitas Indonesia SSO or demo mode account." %}</p>
+                <h1 class="font-serif text-2xl sm:text-3xl font-medium text-ink leading-tight">{% bi "Masuk ke NestMate UI" "Sign In to NestMate UI" %}</h1>
+                <p class="text-xs text-stone-500 mt-0.5">{% bi "Gunakan SSO Universitas Indonesia atau akun @ui.ac.id." "Use Universitas Indonesia SSO or your @ui.ac.id account." %}</p>
             </div>
         </div>
 
         {% if sso_enabled %}
             <div class="space-y-2.5">
                 <a href="{% url 'sso_login' %}{% if next %}?next={{ next|urlencode }}{% endif %}"
-                   class="w-full py-3 px-4 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800 transition flex items-center justify-center gap-2.5">
-                    <span class="w-2 h-2 rounded-full bg-ui-yellow"></span>
+                   class="malaka-pill w-full py-3 px-4 bg-ink text-white font-semibold text-sm hover:bg-stone-800 transition flex items-center justify-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-malaka-red"></span>
                     <span>{% bi "Login dengan SSO UI (CAS)" "Sign In with SSO UI (CAS)" %}</span>
                 </a>
                 <p class="text-[11px] text-center text-stone-500">
@@ -27,14 +27,14 @@
             </div>
         {% else %}
             <div class="rounded-xl bg-stone-100 border border-stone-200 p-3 text-xs text-stone-600 text-center">
-                {% bi "Mode SSO UI nonaktif (SSO_ENABLED=False). Silakan gunakan login mode demo." "SSO UI is disabled (SSO_ENABLED=False). Please use demo mode login." %}
+                {% bi "Login SSO UI sedang tidak aktif. Silakan masuk menggunakan akun @ui.ac.id." "SSO UI login is currently unavailable. Please sign in with your @ui.ac.id account." %}
             </div>
         {% endif %}
 
         {% if demo_mode %}
             <div class="relative flex items-center py-0.5">
                 <div class="flex-grow border-t border-stone-200"></div>
-                <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-[0.08em] text-stone-400">{% bi "Mode Demo" "Demo Mode" %}</span>
+                <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-[0.08em] text-stone-400">{% bi "Atau Masuk dengan Akun" "Or Sign In with Account" %}</span>
                 <div class="flex-grow border-t border-stone-200"></div>
             </div>
 
@@ -52,7 +52,7 @@
                 <div>
                     <label class="block text-xs font-bold text-stone-700 mb-1.5">{% bi "Username / Email @ui.ac.id / NPM" "Username / @ui.ac.id Email / NPM" %}</label>
                     <input type="text" name="identifier" value="{{ form.identifier.value|default:'' }}" required
-                           placeholder="{% bi 'demo1, contoh@ui.ac.id, atau NPM' 'demo1, name@ui.ac.id, or NPM' %}"
+                           placeholder="{% bi 'nama@ui.ac.id, username, atau NPM' 'name@ui.ac.id, username, or NPM' %}"
                            class="w-full rounded-xl border border-stone-300 bg-canvas/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-yellow focus:border-ink transition">
                 </div>
                 <div>
@@ -61,30 +61,16 @@
                            class="w-full rounded-xl border border-stone-300 bg-canvas/40 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-yellow focus:border-ink transition">
                 </div>
                 <button type="submit"
-                        class="w-full py-3 rounded-xl bg-ui-yellow text-ink font-extrabold text-sm hover:bg-ui-hover transition">
-                    {% bi "Masuk ke Akun Demo" "Sign In with Demo Account" %}
+                        class="malaka-pill w-full py-3 bg-malaka-red text-white font-semibold text-sm">
+                    {% bi "Masuk" "Sign In" %}
                 </button>
             </form>
 
             <p class="text-center text-xs text-stone-600">
-                {% bi "Belum punya akun demo lokal?" "Don't have a local demo account?" %}
-                <a href="{% url 'register' %}" class="font-bold text-ink underline decoration-ui-yellow decoration-2 underline-offset-2">{% bi "Daftar dengan @ui.ac.id" "Register with @ui.ac.id" %}</a>
+                {% bi "Belum punya akun?" "Don't have an account?" %}
+                <a href="{% url 'register' %}" class="font-bold text-ink underline decoration-malaka-red decoration-2 underline-offset-2">{% bi "Daftar dengan @ui.ac.id" "Register with @ui.ac.id" %}</a>
             </p>
         {% endif %}
     </div>
-
-    {% if demo_mode %}
-        <div class="bg-white rounded-2xl border border-stone-200 p-4 text-xs text-stone-600 space-y-2.5">
-            <p class="font-bold text-ink text-[11px] uppercase tracking-[0.06em]">{% bi "Daftar Akun Demo (seed_demo)" "Demo Accounts (seed_demo)" %}</p>
-            <div class="grid grid-cols-1 gap-1.5 tabular-nums">
-                <div class="flex justify-between py-1 border-b border-stone-100"><span>{% bi "Demo Laki-laki 1 (Non AC)" "Male Demo 1 (Non AC)" %}</span><code class="font-bold text-ink">demo1 / demo12345</code></div>
-                <div class="flex justify-between py-1 border-b border-stone-100"><span>{% bi "Demo Laki-laki 2 (Non AC)" "Male Demo 2 (Non AC)" %}</span><code class="font-bold text-ink">demo2 / demo12345</code></div>
-                <div class="flex justify-between py-1 border-b border-stone-100"><span>{% bi "Demo Standar AC 1" "Standar AC Demo 1" %}</span><code class="font-bold text-ink">ac1 / demo12345</code></div>
-                <div class="flex justify-between py-1 border-b border-stone-100"><span>{% bi "Demo Standar AC 2" "Standar AC Demo 2" %}</span><code class="font-bold text-ink">ac2 / demo12345</code></div>
-                <div class="flex justify-between py-1 border-b border-stone-100"><span>{% bi "Demo Perempuan" "Female Demo" %}</span><code class="font-bold text-ink">demo_f1 / demo12345</code></div>
-                <div class="flex justify-between py-1"><span>{% bi "Admin Asrama" "Dorm Admin" %}</span><code class="font-bold text-ink">admin / admin12345</code></div>
-            </div>
-        </div>
-    {% endif %}
 </div>
 {% endblock %}

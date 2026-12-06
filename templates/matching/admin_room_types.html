@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 {% load static nestmate_extras %}
 
-{% block title %}{% bi "Manajemen Tipe Kamar" "Manage Room Types" %} — NestMate UI{% endblock %}
+{% block title %}{% bi "Manajemen Tipe Kamar" "Manage Room Types" %} | NestMate UI{% endblock %}
 
 {% block content %}
 <div class="space-y-6">
     <div>
-        <a href="{% url 'admin_dashboard' %}" class="text-xs font-bold text-stone-500 hover:text-ink">&larr; {% bi "Kembali ke Dashboard" "Back to Dashboard" %}</a>
-        <h1 class="text-2xl font-extrabold text-ink tracking-[-0.02em] mt-1">{% bi "Manajemen Kategori & Kuota Kamar" "Manage Room Categories & Quotas" %}</h1>
+        <a href="{% url 'admin_dashboard' %}" class="text-xs font-semibold text-stone-500 hover:text-ink">&larr; {% bi "Kembali ke Dashboard" "Back to Dashboard" %}</a>
+        <h1 class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-1 leading-tight">{% bi "Manajemen Kategori & Kuota Kamar" "Manage Room Categories & Quotas" %}</h1>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -50,7 +50,7 @@
                                 <input type="checkbox" name="has_ac" {% if rt.has_ac %}checked{% endif %} class="accent-ink">
                                 {% bi "Memiliki AC" "Has AC" %}
                             </label>
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-ui-yellow text-ink font-extrabold text-xs hover:bg-ui-hover transition">
+                            <button type="submit" class="malaka-pill px-5 py-2 bg-malaka-red text-white font-semibold text-xs">
                                 {% bi "Simpan Perubahan" "Save Changes" %}
                             </button>
                         </div>

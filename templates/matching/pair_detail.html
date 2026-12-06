@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load nestmate_extras %}
 
-{% block title %}{% bi "Detail Pasangan" "Pair Details" %} #{{ pair.id }} — NestMate UI{% endblock %}
+{% block title %}{% bi "Detail Pasangan" "Pair Details" %} #{{ pair.id }} | NestMate UI{% endblock %}
 
 {% block content %}
 <div class="max-w-3xl mx-auto space-y-6">
@@ -20,8 +20,8 @@
                     {{ partner.initials }}
                 </div>
                 <div>
-                    <span class="text-[11px] font-bold uppercase tracking-[0.06em] text-emerald-700">{% bi "Identitas Terbuka" "Identity Unlocked" %}</span>
-                    <h1 class="text-2xl font-extrabold text-ink tracking-[-0.02em]">{{ partner.full_name }}</h1>
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-emerald-700">{% bi "Identitas Terbuka" "Identity Unlocked" %}</span>
+                    <h1 class="font-serif text-3xl font-medium text-ink leading-tight">{{ partner.full_name }}</h1>
                     <p class="text-sm text-stone-600 mt-0.5">
                         NPM <strong class="text-ink tabular-nums">{{ partner.npm }}</strong> &middot; {{ partner.faculty }} ({{ partner.angkatan }})
                     </p>

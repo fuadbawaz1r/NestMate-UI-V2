@@ -119,7 +119,7 @@ class FlexibleLoginForm(forms.Form):
 
     identifier = forms.CharField(
         label='Username / Email @ui.ac.id / NPM',
-        widget=forms.TextInput(attrs={'placeholder': 'demo1, contoh@ui.ac.id, atau NPM'}),
+        widget=forms.TextInput(attrs={'placeholder': 'nama@ui.ac.id, username, atau NPM'}),
     )
     password = forms.CharField(
         label='Kata Sandi',

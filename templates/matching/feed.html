@@ -1,19 +1,19 @@
 {% extends 'base.html' %}
 {% load static nestmate_extras %}
 
-{% block title %}{% bi "Rekomendasi Teman Sekamar" "Roommate Recommendations" %} — NestMate UI{% endblock %}
+{% block title %}{% bi "Rekomendasi Teman Sekamar" "Roommate Recommendations" %} | NestMate UI{% endblock %}
 
 {% block content %}
 <div class="space-y-6">
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-ui-bronze">{% bi "Feed Kompatibilitas" "Compatibility Feed" %}</p>
-            <h1 class="text-2xl font-extrabold text-ink tracking-[-0.02em] mt-0.5">{% bi "Rekomendasi Roommate" "Roommate Recommendations" %}</h1>
-            <p class="text-sm text-stone-500 mt-0.5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-malaka-red">{% bi "Feed Kompatibilitas" "Compatibility Feed" %}</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-0.5 leading-tight">{% bi "Rekomendasi Roommate" "Roommate Recommendations" %}</h1>
+            <p class="text-sm text-stone-500 mt-1">
                 {% bi "Difilter berdasarkan gender, tipe kamar bersama, dan budget maks" "Filtered by gender, shared room categories, and max budget" %} <span class="font-bold text-ink tabular-nums">{{ profile.budget_max|rupiah }}</span>.
             </p>
         </div>
-        <a href="{% url 'survey' %}" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-700 hover:border-ink hover:text-ink transition">
+        <a href="{% url 'survey' %}" class="malaka-pill px-4 py-2 border border-stone-300 bg-white text-xs font-semibold text-stone-700 hover:border-ink hover:text-ink transition">
             {% bi "Ubah Preferensi" "Edit Preferences" %}
         </a>
     </div>
@@ -127,7 +127,7 @@
                                   hx-swap="outerHTML">
                                 {% csrf_token %}
                                 <button type="submit"
-                                        class="w-full py-2.5 rounded-xl border border-stone-300 bg-white text-stone-700 font-bold text-sm hover:bg-rose-50 hover:border-rose-300 hover:text-rose-800 transition">
+                                        class="malaka-pill w-full py-2.5 border border-stone-300 bg-white text-stone-700 font-semibold text-sm hover:bg-rose-50 hover:border-rose-300 hover:text-rose-800 transition">
                                     {% bi "Lewati" "Pass" %}
                                 </button>
                             </form>
@@ -137,7 +137,7 @@
                                   hx-swap="outerHTML">
                                 {% csrf_token %}
                                 <button type="submit"
-                                        class="w-full py-2.5 rounded-xl bg-ui-yellow text-ink font-extrabold text-sm hover:bg-ui-hover transition">
+                                        class="malaka-pill w-full py-2.5 bg-malaka-red text-white font-semibold text-sm">
                                     {% bi "Suka" "Like" %}
                                 </button>
                             </form>

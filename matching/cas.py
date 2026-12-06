@@ -56,7 +56,7 @@ def parse_cas_validation_xml(xml_text: str) -> dict:
         logger.warning('CAS mengembalikan halaman HTML alih-alih XML.')
         return {
             'success': False,
-            'error': 'Server SSO UI mengembalikan halaman HTML (bukan XML). Periksa CAS_VALIDATE_PATH / CAS_SERVICE_URL atau gunakan Mode Demo.',
+            'error': 'Server SSO UI mengembalikan halaman HTML (bukan XML). Periksa CAS_VALIDATE_PATH / CAS_SERVICE_URL atau masuk menggunakan akun @ui.ac.id.',
         }
 
     if getattr(settings, 'CAS_LOG_RAW_XML', False) and not _raw_xml_logged_once:
@@ -130,7 +130,7 @@ def validate_cas_ticket(ticket: str, service_url: str | None = None) -> dict:
         logger.warning('Gagal menghubungi server CAS UI: %s', exc)
         return {
             'success': False,
-            'error': 'Tidak dapat memverifikasi tiket ke server SSO UI saat ini. Silakan coba lagi atau gunakan Mode Demo.',
+            'error': 'Tidak dapat memverifikasi tiket ke server SSO UI saat ini. Silakan coba lagi atau masuk menggunakan akun @ui.ac.id.',
         }
 
     return parse_cas_validation_xml(resp.text)

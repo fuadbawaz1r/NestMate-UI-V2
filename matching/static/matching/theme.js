@@ -58,7 +58,7 @@
         isTransitioning = true;
         const overlay = document.createElement('div');
         overlay.className = 'theme-reveal-fallback';
-        overlay.style.backgroundColor = nextTheme === 'dark' ? '#111110' : '#FAF9F6';
+        overlay.style.backgroundColor = nextTheme === 'dark' ? '#101010' : '#FCFCFC';
         overlay.style.clipPath = `circle(0px at ${x}px ${y}px)`;
         document.body.appendChild(overlay);
 

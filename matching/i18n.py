@@ -57,8 +57,8 @@ _TEXT_MAP_EN = {
     # views / flash
     'Akun berhasil dibuat! Lengkapi survey gaya hidup untuk mulai mencari teman sekamar.':
         'Account created! Complete the lifestyle survey to start finding a roommate.',
-    'SSO UI sedang dinonaktifkan pada mode ini. Silakan login menggunakan akun demo.':
-        'SSO UI is disabled in this mode. Please sign in with a demo account.',
+    'SSO UI sedang dinonaktifkan sementara. Silakan masuk menggunakan akun @ui.ac.id.':
+        'SSO UI is temporarily unavailable. Please sign in with your @ui.ac.id account.',
     'SSO UI tidak aktif.': 'SSO UI is not active.',
     'Ticket SSO UI tidak ditemukan. Silakan coba login ulang.':
         'SSO UI ticket not found. Please try signing in again.',
@@ -129,8 +129,8 @@ _TEXT_MAP_EN = {
     # CAS
     'Respon dari server SSO UI kosong.': 'The SSO UI server returned an empty response.',
     'Ticket SSO tidak ditemukan.': 'SSO ticket not found.',
-    'Tidak dapat memverifikasi tiket ke server SSO UI saat ini. Silakan coba lagi atau gunakan Mode Demo.':
-        'Unable to verify the ticket with the SSO UI server right now. Please try again or use Demo Mode.',
+    'Tidak dapat memverifikasi tiket ke server SSO UI saat ini. Silakan coba lagi atau masuk menggunakan akun @ui.ac.id.':
+        'Unable to verify the ticket with the SSO UI server right now. Please try again or sign in with your @ui.ac.id account.',
     'Tiket SSO tidak valid atau sudah kedaluwarsa.': 'The SSO ticket is invalid or has expired.',
     # access control
     'Hanya mahasiswa yang dapat melakukan swipe.': 'Only students can swipe.',

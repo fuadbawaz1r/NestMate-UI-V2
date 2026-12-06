@@ -1,109 +1,167 @@
 {% extends 'base.html' %}
 {% load static nestmate_extras %}
 
-{% block title %}NestMate UI — {% bi "Pilih Teman Sekamar Asrama UI" "UI Dorm Roommate Matching" %}{% endblock %}
+{% block title %}NestMate UI | {% bi "Pilih Teman Sekamar Asrama UI" "UI Dorm Roommate Matching" %}{% endblock %}
 
-{% block content %}
-<div class="space-y-12">
-    <!-- Editorial Hero -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
-        <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ui-tint border border-amber-300/70 text-ui-bronze text-xs font-bold tracking-tight">
-                <span class="w-1.5 h-1.5 rounded-full bg-ui-yellow"></span>
-                {% bi "Asrama Mahasiswa Universitas Indonesia" "Universitas Indonesia Student Dormitory" %}
-            </div>
-            <h1 class="text-3xl sm:text-[44px] font-extrabold text-ink tracking-[-0.03em] leading-[1.12]">
-                {% if lang == 'en' %}
-                    Find a roommate who <span class="underline decoration-ui-yellow decoration-[5px] underline-offset-4">matches your lifestyle</span>, not random placement.
-                {% else %}
-                    Temukan teman sekamar yang <span class="underline decoration-ui-yellow decoration-[5px] underline-offset-4">cocok gaya hidupnya</span>, bukan penempatan acak.
-                {% endif %}
-            </h1>
-            <p class="text-stone-600 text-[15px] sm:text-base leading-relaxed max-w-xl">
-                {% bi "NestMate UI membantu mahasiswa asrama mencocokkan jam tidur, standar kebersihan, kebisingan, tamu, dan budget sebelum mereservasi kuota kategori kamar secara transparan." "NestMate UI helps dorm students match sleep schedules, cleanliness, noise tolerance, guest habits, and budget before transparently reserving a room category quota." %}
-            </p>
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-                <a href="{% url 'login' %}" class="px-6 py-3 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800 transition inline-flex items-center gap-2">
-                    <span>{% bi "Masuk dengan SSO UI" "Sign In with SSO UI" %}</span>
-                    <svg class="w-4 h-4 text-ui-yellow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                </a>
-                <a href="{% url 'register' %}" class="px-5 py-3 rounded-xl bg-white text-ink font-bold text-sm border border-stone-300 hover:border-ink transition">
-                    {% bi "Daftar Mode Demo (@ui.ac.id)" "Register Demo Mode (@ui.ac.id)" %}
-                </a>
-            </div>
+{% block full_bleed %}
+<!-- Malaka-Style Full-Bleed Editorial Hero -->
+<section class="malaka-hero-bg relative overflow-hidden border-b border-stone-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-12 sm:pb-16 text-center relative z-10">
+        <p class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500 mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-malaka-red"></span>
+            {% bi "Asrama Mahasiswa Universitas Indonesia" "Universitas Indonesia Student Dormitory" %}
+        </p>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-[68px] font-bold text-ink tracking-[-0.035em] leading-[1.07] max-w-4xl mx-auto">
+            {% if lang == 'en' %}
+                Welcome to<br>NestMate UI
+            {% else %}
+                Selamat Datang di<br>NestMate UI
+            {% endif %}
+        </h1>
+
+        <p class="text-stone-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mt-5">
+            {% bi "Temukan teman sekamar yang cocok gaya hidupnya, berbasis jam tidur, kebersihan, toleransi bising, dan budget sebelum reservasi kuota kamar Asrama UI." "Find a roommate who matches your lifestyle, based on sleep schedule, cleanliness, noise tolerance, and budget before reserving a UI Dormitory room quota." %}
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
+            <a href="{% url 'login' %}" class="malaka-pill px-7 py-3 bg-malaka-red text-white font-semibold text-sm inline-flex items-center gap-2 shadow-sm">
+                <span>{% bi "Masuk dengan SSO UI" "Sign In with SSO UI" %}</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
+            <a href="{% url 'register' %}" class="malaka-pill px-6 py-3 bg-white/80 dark:bg-white/[0.06] text-ink font-semibold text-sm border border-stone-300 dark:border-white/20 hover:border-ink">
+                {% bi "Daftar Akun (@ui.ac.id)" "Register Account (@ui.ac.id)" %}
+            </a>
         </div>
+    </div>
 
-        <!-- Structured Summary Card -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-6 space-y-5">
-            <div class="flex items-center justify-between pb-4 border-b border-stone-100">
-                <div class="flex items-center gap-2.5">
-                    <img src="{% static 'matching/logo.svg' %}" alt="NestMate UI" class="w-8 h-8 rounded-lg">
-                    <div>
-                        <p class="text-xs font-extrabold text-ink">{% bi "Alur Penempatan" "Placement Flow" %}</p>
-                        <p class="text-[11px] text-stone-500">{% bi "3 langkah sebelum check-in" "3 steps before check-in" %}</p>
-                    </div>
-                </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-stone-100 text-stone-700">{% bi "Sesama Gender" "Same Gender" %}</span>
-            </div>
-            <ol class="space-y-4">
-                <li class="flex items-start gap-3.5">
-                    <span class="w-6 h-6 rounded-md bg-ui-tint text-ui-bronze font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 tabular-nums">01</span>
-                    <div>
-                        <p class="text-sm font-bold text-ink">{% bi "Isi Survey Gaya Hidup & Budget" "Complete Lifestyle & Budget Survey" %}</p>
-                        <p class="text-xs text-stone-500 mt-0.5">{% bi "Tentukan jam tidur, kebersihan, toleransi bising, tamu, dan tipe kamar yang diterima." "Set your sleep schedule, cleanliness, noise tolerance, guest frequency, and acceptable room types." %}</p>
-                    </div>
-                </li>
-                <li class="flex items-start gap-3.5">
-                    <span class="w-6 h-6 rounded-md bg-ui-tint text-ui-bronze font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 tabular-nums">02</span>
-                    <div>
-                        <p class="text-sm font-bold text-ink">{% bi "Mutual Match Berdasarkan Skor" "Score-Based Mutual Match" %}</p>
-                        <p class="text-xs text-stone-500 mt-0.5">{% bi "Identitas lengkap (nama, NPM, email) baru terbuka setelah kalian saling Like." "Full identity (name, NPM, email) is only revealed after both students Like each other." %}</p>
-                    </div>
-                </li>
-                <li class="flex items-start gap-3.5">
-                    <span class="w-6 h-6 rounded-md bg-ui-tint text-ui-bronze font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 tabular-nums">03</span>
-                    <div>
-                        <p class="text-sm font-bold text-ink">{% bi "Konfirmasi Kategori & Kuota" "Confirm Room Category & Quota" %}</p>
-                        <p class="text-xs text-stone-500 mt-0.5">{% bi "Kedua pihak menyetujui tipe kamar; nomor kamar fisik ditetapkan oleh Admin Asrama." "Both roommates agree on a room type; physical room numbers are assigned by Dorm Admin." %}</p>
-                    </div>
-                </li>
-            </ol>
-        </div>
-    </section>
-
-    <!-- Live Room Category Availability -->
-    <section class="space-y-4">
-        <div class="flex flex-wrap items-end justify-between gap-2">
-            <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-ui-bronze">{% bi "Ketersediaan Kategori" "Category Availability" %}</p>
-                <h2 class="font-extrabold text-ink text-xl sm:text-2xl tracking-[-0.02em] mt-0.5">{% bi "Pilihan Tipe Kamar Asrama UI" "UI Dormitory Room Categories" %}</h2>
-            </div>
-            <p class="text-xs text-stone-500">{% bi "Harga per orang/bulan · Sisa menunjukkan jumlah kamar kosong" "Price per person/month · Remaining shows available rooms" %}</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {% for rt in room_types %}
-                <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col justify-between hover:border-stone-400 transition">
-                    {% if rt.image_static_path %}
-                        <div class="relative aspect-[4/3] bg-stone-100 overflow-hidden">
-                            <img src="{% static rt.image_static_path %}" alt="{{ rt.name }}"
-                                 class="w-full h-full object-cover">
-                            <span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-0.5 rounded-md backdrop-blur-sm {% if rt.has_ac %}bg-ink/85 text-ui-yellow{% else %}bg-white/90 text-ink{% endif %}">
+    <!-- Clean Architectural Room Preview Strip -->
+    {% if room_types %}
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-12 sm:pb-16">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                {% for rt in room_types %}
+                    <a href="#eksplorasi"
+                       class="group block rounded-2xl border border-stone-200/90 dark:border-white/10 bg-white/90 dark:bg-[#161616]/90 backdrop-blur-sm overflow-hidden shadow-sm hover:border-stone-400 dark:hover:border-white/25 transition duration-300 hover:-translate-y-1">
+                        <div class="relative aspect-[16/10] bg-stone-200 dark:bg-stone-800 overflow-hidden">
+                            {% if rt.image_static_path %}
+                                <img src="{% static rt.image_static_path %}" alt="{{ rt.name }}"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            {% endif %}
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs
+                                {% if rt.has_ac %}bg-[#F2C200] text-black{% else %}bg-[#DCFCE7] text-[#016630]{% endif %}">
                                 {% if rt.has_ac %}AC{% else %}Non-AC{% endif %}
                             </span>
+                            <span class="absolute bottom-2.5 right-3 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-black/65 text-white backdrop-blur-xs tabular-nums">
+                                {% bi "Sisa" "Left" %} {{ rt.remaining_rooms }}
+                            </span>
                         </div>
-                    {% endif %}
-                    <div class="p-4 flex-1 flex flex-col justify-between gap-4">
-                        <div>
-                            <h3 class="font-extrabold text-ink text-[15px] tracking-[-0.01em]">{{ rt.name }}</h3>
-                            <p class="text-lg font-extrabold text-ink tabular-nums mt-1">
-                                {{ rt.price|rupiah }}<span class="text-xs font-medium text-stone-500"> /{% bi "bln" "mo" %}</span>
+                        <div class="px-4 py-3 flex items-center justify-between gap-2 text-left">
+                            <div class="min-w-0">
+                                <p class="font-bold text-ink text-sm leading-tight truncate group-hover:text-malaka-red transition">{{ rt.name }}</p>
+                                <p class="text-[11px] text-stone-500 truncate mt-0.5">{{ rt.size_note|bi_size:lang }}</p>
+                            </div>
+                            <p class="font-extrabold text-ink text-xs sm:text-sm tabular-nums shrink-0">
+                                {{ rt.price|rupiah }}<span class="text-[10px] font-normal text-stone-500">/{% bi "bln" "mo" %}</span>
                             </p>
-                            <p class="text-xs text-stone-500 mt-1.5 leading-snug">{{ rt.size_note|bi_size:lang }}</p>
                         </div>
-                        <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
-                            <span class="text-stone-500 font-medium">{% bi "Sisa kuota" "Remaining" %}</span>
-                            <span class="font-extrabold tabular-nums {% if rt.remaining_rooms > 0 %}text-emerald-700{% else %}text-rose-700{% endif %}">
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-16 sm:space-y-24">
+
+    <!-- Section 1: Eksplorasi Kamar (Malaka Books Catalog Grid Anatomy) -->
+    <section id="eksplorasi" class="scroll-mt-24 space-y-7">
+        <div class="space-y-1.5">
+            <h2 class="font-serif text-3xl sm:text-[40px] font-medium text-ink leading-tight">
+                {% bi "Eksplorasi Kamar" "Explore Rooms" %}
+            </h2>
+            <p class="text-stone-500 text-sm sm:text-base max-w-2xl">
+                {% bi "Di sini tersedia berbagai pilihan kategori kamar Asrama UI beserta kuota real-time. Temukan tipe kamar yang sesuai dengan budgetmu." "Browse curated UI Dormitory room categories with live quota availability. Find the room type that fits your budget." %}
+            </p>
+        </div>
+
+        <!-- Minimalist Bottom-Bordered Filter & Search Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            <div class="malaka-filter-field pb-2 flex items-center justify-between gap-2">
+                <select id="filter-ac" aria-label="{% bi 'Filter fasilitas' 'Filter facility' %}"
+                        class="w-full bg-transparent !bg-transparent border-0 !border-0 text-sm font-medium text-ink focus:outline-none cursor-pointer py-1">
+                    <option value="all">{% bi "Fasilitas: Semua" "Facility: All" %}</option>
+                    <option value="ac">{% bi "Kamar Ber-AC" "AC Rooms" %}</option>
+                    <option value="non-ac">{% bi "Kamar Non-AC" "Non-AC Rooms" %}</option>
+                </select>
+            </div>
+            <div class="malaka-filter-field pb-2 flex items-center justify-between gap-2">
+                <select id="filter-quota" aria-label="{% bi 'Filter ketersediaan' 'Filter availability' %}"
+                        class="w-full bg-transparent !bg-transparent border-0 !border-0 text-sm font-medium text-ink focus:outline-none cursor-pointer py-1">
+                    <option value="all">{% bi "Ketersediaan: Semua" "Availability: All" %}</option>
+                    <option value="available">{% bi "Masih Tersedia" "Available Only" %}</option>
+                    <option value="full">{% bi "Waitlist / Penuh" "Waitlist / Full" %}</option>
+                </select>
+            </div>
+            <div class="malaka-filter-field pb-2 flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-stone-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input type="text" id="filter-search"
+                       placeholder="{% bi 'Cari tipe kamar atau ukuran...' 'Search room type or size...' %}"
+                       class="w-full bg-transparent !bg-transparent border-0 !border-0 text-sm text-ink placeholder:text-stone-400 focus:outline-none py-1">
+            </div>
+        </div>
+
+        <!-- Room Cards Grid -->
+        <div id="room-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for rt in room_types %}
+                <article class="room-catalog-card group flex flex-col gap-3.5"
+                         data-ac="{% if rt.has_ac %}ac{% else %}non-ac{% endif %}"
+                         data-avail="{% if rt.remaining_rooms > 0 %}available{% else %}full{% endif %}"
+                         data-search="{{ rt.name|lower }} {{ rt.size_note|bi_size:lang|lower }}">
+                    <!-- Top Card Well (Malaka Book Card Well) -->
+                    <div class="rounded-xl border border-stone-200 bg-stone-100 dark:bg-[#161616] p-4 flex flex-col gap-4 transition group-hover:border-stone-400">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-medium text-stone-500 truncate">
+                                {% bi "Asrama UI" "UI Dorm" %}
+                            </span>
+                            {% if rt.has_ac %}
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFE02A] text-black text-[10px] font-extrabold uppercase tracking-wider shrink-0">
+                                    AC
+                                </span>
+                            {% else %}
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#016630] text-[10px] font-extrabold uppercase tracking-wider shrink-0">
+                                    NON-AC
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        {% if rt.image_static_path %}
+                            <div class="malaka-room-frame aspect-[4/3] bg-stone-200 dark:bg-stone-800">
+                                <img src="{% static rt.image_static_path %}" alt="{{ rt.name }}"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Transparent Editorial Metadata Below Well -->
+                    <div class="space-y-1.5 px-0.5">
+                        <h3 class="font-semibold text-ink text-[15px] leading-snug group-hover:text-malaka-red transition">
+                            {{ rt.name }}
+                        </h3>
+                        <p class="text-base font-bold text-ink tabular-nums">
+                            {{ rt.price|rupiah }}<span class="text-xs font-normal text-stone-500"> / {% bi "org / bln" "person / mo" %}</span>
+                        </p>
+                        <p class="text-xs text-stone-500 leading-relaxed">
+                            {{ rt.size_note|bi_size:lang }}
+                        </p>
+                        <div class="pt-1 flex items-center gap-2 text-xs">
+                            <span class="w-1.5 h-1.5 rounded-full {% if rt.remaining_rooms > 0 %}bg-emerald-600{% else %}bg-rose-600{% endif %}"></span>
+                            <span class="text-stone-500">{% bi "Tersedia:" "Available:" %}</span>
+                            <span class="font-bold tabular-nums {% if rt.remaining_rooms > 0 %}text-emerald-700{% else %}text-rose-700{% endif %}">
                                 {{ rt.remaining_rooms }} / {{ rt.total_rooms }} {% bi "kamar" "rooms" %}
                             </span>
                         </div>
@@ -111,6 +169,212 @@
                 </article>
             {% endfor %}
         </div>
+
+        <p id="filter-empty" class="hidden text-center text-sm text-stone-500 py-8">
+            {% bi "Tidak ada kategori kamar yang sesuai dengan filter saat ini." "No room categories match the current filter." %}
+        </p>
+
+        <div class="flex justify-center pt-2">
+            <a href="{% url 'login' %}" class="malaka-pill px-7 py-2.5 bg-malaka-red text-white font-semibold text-sm">
+                {% bi "Mulai Cari Teman Sekamar" "Start Finding a Roommate" %}
+            </a>
+        </div>
+    </section>
+
+    <div class="malaka-divider"></div>
+
+    <!-- Section 2: Alur Penempatan (Malaka Ticket-Stub 3-Column Cards) -->
+    <section id="alur" class="scroll-mt-24 space-y-10">
+        <div class="space-y-1.5">
+            <h2 class="font-serif text-3xl sm:text-[40px] font-medium text-ink leading-tight">
+                {% bi "Alur Penempatan" "Placement Flow" %}
+            </h2>
+            <p class="text-stone-500 text-sm sm:text-base max-w-2xl">
+                {% bi "Tiga langkah transparan sebelum check-in Asrama UI dengan pencocokan khusus sesama gender dan privasi identitas yang terjaga." "Three transparent steps before UI Dormitory check-in with same-gender matching and protected student privacy." %}
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch pt-2">
+            <!-- Ticket 01 -->
+            <div class="malaka-ticket flex flex-col justify-between p-6">
+                <div class="text-center space-y-2 pt-2">
+                    <span class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">{% bi "Langkah 01" "Step 01" %}</span>
+                    <h3 class="text-xl font-bold text-ink">{% bi "Survey Gaya Hidup" "Lifestyle Survey" %}</h3>
+                    <p class="text-xs text-stone-500 leading-relaxed pt-1">
+                        {% bi "Atur jam tidur, standar kebersihan, toleransi kebisingan, frekuensi tamu, dan budget kamar." "Set your sleep schedule, cleanliness standard, noise tolerance, guest frequency, and room budget." %}
+                    </p>
+                </div>
+
+                <div class="malaka-ticket-seam">
+                    <span class="malaka-ticket-notch left"></span>
+                    <span class="malaka-ticket-dashes"></span>
+                    <span class="malaka-ticket-notch right"></span>
+                </div>
+
+                <div class="space-y-2.5">
+                    <a href="{% url 'register' %}" class="malaka-pill block w-full py-2.5 text-center text-xs font-semibold border border-stone-300 dark:border-white/20 text-ink hover:border-ink">
+                        {% bi "Buat Akun & Isi Survey" "Create Account & Survey" %}
+                    </a>
+                    <p class="text-[11px] text-center text-stone-500">{% bi "Estimasi pengisian 2 menit" "Takes ~2 minutes to complete" %}</p>
+                </div>
+            </div>
+
+            <!-- Ticket 02 -->
+            <div class="malaka-ticket flex flex-col justify-between p-6">
+                <div class="text-center space-y-2 pt-2">
+                    <span class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">{% bi "Langkah 02" "Step 02" %}</span>
+                    <h3 class="text-xl font-bold text-ink">{% bi "Mutual Match" "Mutual Match" %}</h3>
+                    <p class="text-xs text-stone-500 leading-relaxed pt-1">
+                        {% bi "Tinjau skor kompatibilitas kandidat sesama gender. Nama lengkap, NPM, dan email terbuka setelah saling Like." "Review compatibility scores with same-gender candidates. Full name, NPM, and email unlock after a mutual Like." %}
+                    </p>
+                </div>
+
+                <div class="malaka-ticket-seam">
+                    <span class="malaka-ticket-notch left"></span>
+                    <span class="malaka-ticket-dashes"></span>
+                    <span class="malaka-ticket-notch right"></span>
+                </div>
+
+                <div class="space-y-2.5">
+                    <a href="{% url 'login' %}" class="malaka-pill block w-full py-2.5 text-center text-xs font-semibold border border-stone-300 dark:border-white/20 text-ink hover:border-ink">
+                        {% bi "Jelajahi Rekomendasi" "Explore Recommendations" %}
+                    </a>
+                    <p class="text-[11px] text-center text-stone-500">{% bi "Privasi identitas sebelum match" "Identity masked before mutual match" %}</p>
+                </div>
+            </div>
+
+            <!-- Ticket 03 (Highlighted Recommended Style) -->
+            <div class="malaka-ticket flex flex-col justify-between p-6">
+                <div class="malaka-floating-badge absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full shadow-sm text-[11px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-malaka-red"></span>
+                    {% bi "Reservasi Kuota" "Quota Reservation" %}
+                </div>
+
+                <div class="text-center space-y-2 pt-2">
+                    <span class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">{% bi "Langkah 03" "Step 03" %}</span>
+                    <h3 class="text-xl font-bold text-ink">{% bi "Konfirmasi Kamar" "Confirm Room" %}</h3>
+                    <p class="text-xs text-stone-500 leading-relaxed pt-1">
+                        {% bi "Kedua pihak menyetujui kategori kamar yang sama. Nomor kamar fisik ditetapkan oleh Admin Asrama UI." "Both roommates agree on a shared room category. Physical room numbers are assigned by UI Dorm Admin." %}
+                    </p>
+                </div>
+
+                <div class="malaka-ticket-seam">
+                    <span class="malaka-ticket-notch left"></span>
+                    <span class="malaka-ticket-dashes"></span>
+                    <span class="malaka-ticket-notch right"></span>
+                </div>
+
+                <div class="space-y-2.5">
+                    <a href="{% url 'login' %}" class="malaka-pill block w-full py-2.5 text-center text-xs font-semibold bg-malaka-red text-white">
+                        {% bi "Mulai Sekarang" "Get Started" %}
+                    </a>
+                    <p class="text-[11px] text-center text-stone-500">{% bi "Mendukung antrean waitlist FIFO" "Includes fair FIFO waitlist queue" %}</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center text-xs text-stone-500">
+            {% bi "Kuota kategori kamar diperbarui otomatis setiap kali pasangan melakukan konfirmasi atau pembatalan." "Room category quotas update automatically whenever a pair confirms or cancels." %}
+        </p>
+    </section>
+
+    <!-- Malaka Diamond-Capped Divider -->
+    <div class="malaka-diamond-divider" aria-hidden="true">
+        <span class="diamond"></span>
+        <span class="line"></span>
+        <span class="diamond"></span>
+    </div>
+
+    <!-- Section 3: Pertanyaan yang Sering Diajukan (FAQ Accordion) -->
+    <section id="faq" class="scroll-mt-24 space-y-8 pb-6">
+        <h2 class="font-serif text-3xl sm:text-[40px] font-medium text-ink text-center leading-tight">
+            {% bi "Pertanyaan yang Sering Diajukan" "Frequently Asked Questions" %}
+        </h2>
+
+        <div class="max-w-3xl mx-auto border-t border-stone-200 dark:border-[#262626]">
+            <details class="malaka-faq-item py-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm sm:text-base font-medium text-ink">
+                    <span>{% bi "Apa itu NestMate UI?" "What is NestMate UI?" %}</span>
+                    <span class="faq-plus text-xl font-light text-stone-400 transition-transform duration-200 shrink-0">+</span>
+                </summary>
+                <p class="text-sm text-stone-500 leading-relaxed pt-3 pr-6">
+                    {% bi "NestMate UI adalah platform pencocokan teman sekamar untuk penghuni Asrama Universitas Indonesia agar mahasiswa dapat menemukan pasangan sekamar yang cocok dari segi gaya hidup dan budget sebelum penempatan kamar." "NestMate UI is a roommate matching platform for Universitas Indonesia Dormitory residents so students can find lifestyle- and budget-compatible roommates before room assignment." %}
+                </p>
+            </details>
+
+            <details class="malaka-faq-item py-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm sm:text-base font-medium text-ink">
+                    <span>{% bi "Apakah data identitas mahasiswa aman saat mencari roommate?" "Is student identity protected while browsing?" %}</span>
+                    <span class="faq-plus text-xl font-light text-stone-400 transition-transform duration-200 shrink-0">+</span>
+                </summary>
+                <p class="text-sm text-stone-500 leading-relaxed pt-3 pr-6">
+                    {% bi "Ya. Selama proses eksplorasi di feed rekomendasi, nama mahasiswa disamarkan dan NPM serta email disembunyikan. Identitas lengkap hanya terbuka setelah kedua mahasiswa saling menekan Suka (Mutual Match)." "Yes. While browsing the recommendation feed, student names are masked and NPM/email remain hidden. Full identity only unlocks after both students Like each other (Mutual Match)." %}
+                </p>
+            </details>
+
+            <details class="malaka-faq-item py-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm sm:text-base font-medium text-ink">
+                    <span>{% bi "Bagaimana cara kerja pencocokan gender dan tipe kamar?" "How do gender and room type matching work?" %}</span>
+                    <span class="faq-plus text-xl font-light text-stone-400 transition-transform duration-200 shrink-0">+</span>
+                </summary>
+                <p class="text-sm text-stone-500 leading-relaxed pt-3 pr-6">
+                    {% bi "Sistem hanya menampilkan kandidat sesama jenis kelamin yang memiliki irisan kategori kamar yang sama dan berada dalam batas budget maksimal kedua belah pihak." "The system strictly shows same-gender candidates who share at least one acceptable room category within both students' maximum monthly budgets." %}
+                </p>
+            </details>
+
+            <details class="malaka-faq-item py-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm sm:text-base font-medium text-ink">
+                    <span>{% bi "Bagaimana jika kuota kategori kamar yang dipilih sedang penuh?" "What happens if our chosen room category is full?" %}</span>
+                    <span class="faq-plus text-xl font-light text-stone-400 transition-transform duration-200 shrink-0">+</span>
+                </summary>
+                <p class="text-sm text-stone-500 leading-relaxed pt-3 pr-6">
+                    {% bi "Pasangan kalian akan otomatis masuk ke antrean Waitlist berdasarkan urutan waktu (FIFO). Jika kuota tersedia kembali atau ditambah oleh Admin Asrama, pasangan teratas akan dipromosikan menjadi Confirmed." "Your pair will automatically enter the FIFO Waitlist queue. When quota opens up or is expanded by Dorm Admin, the earliest pair in line is promoted to Confirmed." %}
+                </p>
+            </details>
+
+            <details class="malaka-faq-item py-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm sm:text-base font-medium text-ink">
+                    <span>{% bi "Siapa yang menentukan nomor kamar fisik?" "Who assigns the physical room number?" %}</span>
+                    <span class="faq-plus text-xl font-light text-stone-400 transition-transform duration-200 shrink-0">+</span>
+                </summary>
+                <p class="text-sm text-stone-500 leading-relaxed pt-3 pr-6">
+                    {% bi "Setelah pasangan kalian berstatus Confirmed pada suatu kategori kamar, Admin Asrama UI akan menetapkan nomor kamar fisik melalui dashboard administrasi dan status kalian akan berubah menjadi Assigned." "Once your pair reaches Confirmed status for a room category, UI Dorm Admin assigns the physical room number from the admin dashboard and your status updates to Assigned." %}
+                </p>
+            </details>
+        </div>
     </section>
 </div>
+
+<script>
+    (function () {
+        const acSelect = document.getElementById('filter-ac');
+        const quotaSelect = document.getElementById('filter-quota');
+        const searchInput = document.getElementById('filter-search');
+        const cards = document.querySelectorAll('.room-catalog-card');
+        const emptyMsg = document.getElementById('filter-empty');
+        if (!acSelect || !quotaSelect || !searchInput) return;
+
+        function applyFilters() {
+            const acVal = acSelect.value;
+            const quotaVal = quotaSelect.value;
+            const query = searchInput.value.trim().toLowerCase();
+            let visible = 0;
+
+            cards.forEach((card) => {
+                const matchAc = acVal === 'all' || card.dataset.ac === acVal;
+                const matchQuota = quotaVal === 'all' || card.dataset.avail === quotaVal;
+                const matchQuery = !query || (card.dataset.search || '').includes(query);
+                const show = matchAc && matchQuota && matchQuery;
+                card.classList.toggle('hidden', !show);
+                if (show) visible += 1;
+            });
+
+            if (emptyMsg) emptyMsg.classList.toggle('hidden', visible > 0);
+        }
+
+        acSelect.addEventListener('change', applyFilters);
+        quotaSelect.addEventListener('change', applyFilters);
+        searchInput.addEventListener('input', applyFilters);
+    })();
+</script>
 {% endblock %}

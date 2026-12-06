@@ -1,9 +1,9 @@
 {% load nestmate_extras %}
 <div class="bg-white rounded-2xl border-2 border-ink p-6 sm:p-10 text-center space-y-4">
-    <span class="inline-block px-3 py-1 rounded-md bg-ui-yellow text-ink text-xs font-extrabold uppercase tracking-[0.08em]">
+    <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFE02A] text-black text-xs font-extrabold uppercase tracking-[0.08em]">
         {% bi "Mutual Match Terbentuk" "Mutual Match Created" %}
     </span>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-[-0.02em]">
+    <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">
         {% bi "Kamu Match dengan" "You Matched with" %} {{ partner.full_name }}
     </h2>
     <p class="text-sm text-stone-600 max-w-lg mx-auto">
@@ -13,7 +13,7 @@
     </p>
     <div class="pt-2 flex flex-wrap justify-center gap-3">
         <a href="{% url 'pair_detail' pair.id %}"
-           class="px-6 py-3 rounded-xl bg-ink text-white font-bold text-sm hover:bg-stone-800 transition">
+           class="malaka-pill px-6 py-3 bg-malaka-red text-white font-semibold text-sm">
             {% bi "Pilih Tipe Kamar & Konfirmasi" "Choose Room Type & Confirm" %} &rarr;
         </a>
     </div>

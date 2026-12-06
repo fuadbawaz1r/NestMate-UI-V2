@@ -1,15 +1,15 @@
 {% extends 'base.html' %}
 {% load static nestmate_extras %}
 
-{% block title %}{% bi "Survey Gaya Hidup" "Lifestyle Survey" %} — NestMate UI{% endblock %}
+{% block title %}{% bi "Survey Gaya Hidup" "Lifestyle Survey" %} | NestMate UI{% endblock %}
 
 {% block content %}
 <div class="max-w-2xl mx-auto space-y-6">
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-ui-bronze">{% bi "Preferensi Roommate" "Roommate Preferences" %}</p>
-            <h1 class="text-2xl font-extrabold text-ink tracking-[-0.02em] mt-0.5">{% bi "Survey Gaya Hidup & Kamar" "Lifestyle & Room Survey" %}</h1>
-            <p class="text-sm text-stone-500 mt-0.5">{% bi "4 langkah singkat agar rekomendasi teman sekamar benar-benar relevan." "4 quick steps so your roommate recommendations truly fit." %}</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-malaka-red">{% bi "Preferensi Roommate" "Roommate Preferences" %}</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-0.5 leading-tight">{% bi "Survey Gaya Hidup & Kamar" "Lifestyle & Room Survey" %}</h1>
+            <p class="text-sm text-stone-500 mt-1">{% bi "4 langkah singkat agar rekomendasi teman sekamar benar-benar relevan." "4 quick steps so your roommate recommendations truly fit." %}</p>
         </div>
         {% if active_pair %}
             <a href="{% url 'pair_detail' active_pair.id %}" class="px-4 py-2 rounded-xl bg-ink text-white text-xs font-bold hover:bg-stone-800 transition">
@@ -49,14 +49,14 @@
                 <button type="button" data-step-btn="4" class="step-pill py-2 px-1 rounded-lg bg-stone-100 text-stone-500 transition">{% bi "4. Minat" "4. Interests" %}</button>
             </div>
             <div class="w-full h-1 bg-stone-100 rounded-full overflow-hidden">
-                <div id="wizard-progress" class="h-full bg-ui-yellow transition-all duration-300" style="width: 25%"></div>
+                <div id="wizard-progress" class="h-full bg-malaka-red transition-all duration-300" style="width: 25%"></div>
             </div>
         </div>
 
         <!-- STEP 1 -->
         <div class="wizard-step space-y-5" data-step="1">
             <div>
-                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 1 — Identitas Mahasiswa" "Step 1 — Student Identity" %}</h2>
+                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 1: Identitas Mahasiswa" "Step 1: Student Identity" %}</h2>
                 <p class="text-xs text-stone-500 mt-0.5">{% bi "Gender & NPM wajib diisi sebelum masuk ke feed matching." "Gender & NPM are required before entering the matching feed." %}</p>
             </div>
 
@@ -125,7 +125,7 @@
         <!-- STEP 2 -->
         <div class="wizard-step hidden space-y-5" data-step="2">
             <div>
-                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 2 — Budget & Kategori Kamar" "Step 2 — Budget & Room Categories" %}</h2>
+                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 2: Budget & Kategori Kamar" "Step 2: Budget & Room Categories" %}</h2>
                 <p class="text-xs text-stone-500 mt-0.5">{% bi "Pilih tipe kamar yang kamu terima. Harga per orang per bulan." "Select the room types you accept. Price is per person per month." %}</p>
             </div>
 
@@ -186,7 +186,7 @@
         <!-- STEP 3 -->
         <div class="wizard-step hidden space-y-5" data-step="3">
             <div>
-                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 3 — Gaya Hidup Sehari-hari" "Step 3 — Daily Lifestyle" %}</h2>
+                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 3: Gaya Hidup Sehari-hari" "Step 3: Daily Lifestyle" %}</h2>
                 <p class="text-xs text-stone-500 mt-0.5">{% bi "Pilih skala yang paling menggambarkan kebiasaanmu di kamar." "Pick the scale that best reflects your room habits." %}</p>
             </div>
 
@@ -275,7 +275,7 @@
         <!-- STEP 4 -->
         <div class="wizard-step hidden space-y-5" data-step="4">
             <div>
-                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 4 — Minat & Hobi" "Step 4 — Interests & Hobbies" %}</h2>
+                <h2 class="text-base font-extrabold text-ink">{% bi "Langkah 4: Minat & Hobi" "Step 4: Interests & Hobbies" %}</h2>
                 <p class="text-xs text-stone-500 mt-0.5">{% bi "Pilih topik yang kamu sukai untuk melengkapi skor kompatibilitas." "Select topics you enjoy to enrich your compatibility score." %}</p>
             </div>
 
@@ -307,7 +307,7 @@
                 </button>
                 {% if can_edit %}
                     <button type="submit"
-                            class="px-6 py-3 rounded-xl bg-ui-yellow text-ink font-extrabold text-sm hover:bg-ui-hover transition">
+                            class="malaka-pill px-6 py-3 bg-malaka-red text-white font-semibold text-sm">
                         {% bi "Simpan Survey & Lihat Rekomendasi" "Save Survey & View Recommendations" %}
                     </button>
                 {% endif %}

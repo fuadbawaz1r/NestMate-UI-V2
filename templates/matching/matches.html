@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
 {% load nestmate_extras %}
 
-{% block title %}{% bi "Daftar Pasangan" "My Matches" %} — NestMate UI{% endblock %}
+{% block title %}{% bi "Daftar Pasangan" "My Matches" %} | NestMate UI{% endblock %}
 
 {% block content %}
 <div class="space-y-6">
     <div>
-        <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-ui-bronze">{% bi "Mutual Match" "Mutual Match" %}</p>
-        <h1 class="text-2xl font-extrabold text-ink tracking-[-0.02em] mt-0.5">{% bi "Pasangan & Match Kamu" "Your Roommate Pair" %}</h1>
-        <p class="text-sm text-stone-500 mt-0.5">{% bi "Setelah mutual match, identitas lengkap roommate terbuka dan kalian dapat mengonfirmasi kategori kamar." "Once mutually matched, full roommate identity is unlocked and you can confirm a room category." %}</p>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-malaka-red">{% bi "Mutual Match" "Mutual Match" %}</p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-medium text-ink mt-0.5 leading-tight">{% bi "Pasangan & Match Kamu" "Your Roommate Pair" %}</h1>
+        <p class="text-sm text-stone-500 mt-1">{% bi "Setelah mutual match, identitas lengkap roommate terbuka dan kalian dapat mengonfirmasi kategori kamar." "Once mutually matched, full roommate identity is unlocked and you can confirm a room category." %}</p>
     </div>
 
     {% if active_pair %}
@@ -42,7 +42,7 @@
                         </span>
                     {% endif %}
                     <a href="{% url 'pair_detail' active_pair.id %}"
-                       class="px-5 py-2.5 rounded-xl bg-ui-yellow text-ink font-extrabold text-sm hover:bg-ui-hover transition text-center">
+                       class="malaka-pill px-5 py-2.5 bg-malaka-red text-white font-semibold text-sm text-center">
                         {% bi "Buka Detail & Aksi" "Open Details & Actions" %} &rarr;
                     </a>
                 </div>
