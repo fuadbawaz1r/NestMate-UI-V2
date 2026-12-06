@@ -495,7 +495,7 @@ def status_page_view(request):
     )
 
 
-# ==================== ADMIN VIEWS ====================
+# Admin views
 
 
 @staff_required

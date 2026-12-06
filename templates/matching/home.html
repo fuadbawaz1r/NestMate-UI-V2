@@ -4,7 +4,6 @@
 {% block title %}NestMate UI | {% bi "Pilih Teman Sekamar Asrama UI" "UI Dorm Roommate Matching" %}{% endblock %}
 
 {% block full_bleed %}
-<!-- Malaka-Style Full-Bleed Editorial Hero -->
 <section class="malaka-hero-bg relative overflow-hidden border-b border-stone-200/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-12 sm:pb-16 text-center relative z-10">
         <p class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500 mb-5">
@@ -35,7 +34,6 @@
         </div>
     </div>
 
-    <!-- Clean Architectural Room Preview Strip -->
     {% if room_types %}
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-12 sm:pb-16">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
@@ -76,7 +74,6 @@
 {% block content %}
 <div class="space-y-16 sm:space-y-24">
 
-    <!-- Section 1: Eksplorasi Kamar (Malaka Books Catalog Grid Anatomy) -->
     <section id="eksplorasi" class="scroll-mt-24 space-y-7">
         <div class="space-y-1.5">
             <h2 class="font-serif text-3xl sm:text-[40px] font-medium text-ink leading-tight">
@@ -87,7 +84,6 @@
             </p>
         </div>
 
-        <!-- Minimalist Bottom-Bordered Filter & Search Bar -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
             <div class="malaka-filter-field pb-2 flex items-center justify-between gap-2">
                 <select id="filter-ac" aria-label="{% bi 'Filter fasilitas' 'Filter facility' %}"
@@ -115,14 +111,12 @@
             </div>
         </div>
 
-        <!-- Room Cards Grid -->
         <div id="room-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {% for rt in room_types %}
                 <article class="room-catalog-card group flex flex-col gap-3.5"
                          data-ac="{% if rt.has_ac %}ac{% else %}non-ac{% endif %}"
                          data-avail="{% if rt.remaining_rooms > 0 %}available{% else %}full{% endif %}"
                          data-search="{{ rt.name|lower }} {{ rt.size_note|bi_size:lang|lower }}">
-                    <!-- Top Card Well (Malaka Book Card Well) -->
                     <div class="rounded-xl border border-stone-200 bg-stone-100 dark:bg-[#161616] p-4 flex flex-col gap-4 transition group-hover:border-stone-400">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-[11px] font-medium text-stone-500 truncate">
@@ -147,7 +141,6 @@
                         {% endif %}
                     </div>
 
-                    <!-- Transparent Editorial Metadata Below Well -->
                     <div class="space-y-1.5 px-0.5">
                         <h3 class="font-semibold text-ink text-[15px] leading-snug group-hover:text-malaka-red transition">
                             {{ rt.name }}
@@ -183,7 +176,6 @@
 
     <div class="malaka-divider"></div>
 
-    <!-- Section 2: Alur Penempatan (Malaka Ticket-Stub 3-Column Cards) -->
     <section id="alur" class="scroll-mt-24 space-y-10">
         <div class="space-y-1.5">
             <h2 class="font-serif text-3xl sm:text-[40px] font-medium text-ink leading-tight">
@@ -195,7 +187,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch pt-2">
-            <!-- Ticket 01 -->
             <div class="malaka-ticket flex flex-col justify-between p-6">
                 <div class="text-center space-y-2 pt-2">
                     <span class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">{% bi "Langkah 01" "Step 01" %}</span>
@@ -219,7 +210,6 @@
                 </div>
             </div>
 
-            <!-- Ticket 02 -->
             <div class="malaka-ticket flex flex-col justify-between p-6">
                 <div class="text-center space-y-2 pt-2">
                     <span class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">{% bi "Langkah 02" "Step 02" %}</span>
@@ -243,7 +233,6 @@
                 </div>
             </div>
 
-            <!-- Ticket 03 (Highlighted Recommended Style) -->
             <div class="malaka-ticket flex flex-col justify-between p-6">
                 <div class="malaka-floating-badge absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full shadow-sm text-[11px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
                     <span class="w-1.5 h-1.5 rounded-full bg-malaka-red"></span>
@@ -278,14 +267,12 @@
         </p>
     </section>
 
-    <!-- Malaka Diamond-Capped Divider -->
     <div class="malaka-diamond-divider" aria-hidden="true">
         <span class="diamond"></span>
         <span class="line"></span>
         <span class="diamond"></span>
     </div>
 
-    <!-- Section 3: Pertanyaan yang Sering Diajukan (FAQ Accordion) -->
     <section id="faq" class="scroll-mt-24 space-y-8 pb-6">
         <h2 class="font-serif text-3xl sm:text-[40px] font-medium text-ink text-center leading-tight">
             {% bi "Pertanyaan yang Sering Diajukan" "Frequently Asked Questions" %}

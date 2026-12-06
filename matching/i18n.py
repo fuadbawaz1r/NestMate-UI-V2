@@ -47,10 +47,7 @@ def translate_reason(reason: str, lang: str) -> str:
     return reason
 
 
-# ---------------------------------------------------------------------------
 # Terjemahan pesan flash, error validasi, dan error service (ID -> EN).
-# Pesan sumber tetap Bahasa Indonesia; diterjemahkan saat render di template.
-# ---------------------------------------------------------------------------
 import re  # noqa: E402
 
 _TEXT_MAP_EN = {

@@ -132,7 +132,7 @@ LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'login'
 
-# ==================== SSO UI (CAS) & DEMO MODE ====================
+# SSO UI (CAS)
 SSO_ENABLED = os.environ.get('SSO_ENABLED', 'True').lower() in ('1', 'true', 'yes')
 DEMO_MODE = os.environ.get('DEMO_MODE', 'True').lower() in ('1', 'true', 'yes')
 CAS_SERVER_URL = os.environ.get('CAS_SERVER_URL', 'https://sso.ui.ac.id/cas2').rstrip('/')

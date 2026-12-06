@@ -1,4 +1,4 @@
-/* NestMate UI — Malaka Books Editorial Design System (Dark Default + Light Mode) */
+/* NestMate UI Theme */
 
 :root {
     --bg-canvas: #FCFCFC;
@@ -68,9 +68,9 @@ body {
     font-family: 'Crimson Text', Georgia, Cambria, serif;
 }
 
-/* ==================== MALAKA BOOKS SIGNATURE ELEMENTS ==================== */
+/* Layout & UI Components */
 
-/* Hanging Bookmark Ribbon Logo */
+/* Bookmark Ribbon Logo */
 .malaka-ribbon {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
     background-color: #1B1B1B;
@@ -110,7 +110,7 @@ html.dark .malaka-nav-link::after {
     transform: scaleX(1);
 }
 
-/* Malaka Pill Button Micro-interaction */
+/* Pill Buttons */
 .malaka-pill {
     border-radius: 9999px;
     transition: transform 0.45s cubic-bezier(0.625, 0.05, 0, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
@@ -163,7 +163,7 @@ html.dark .malaka-diamond-divider .line {
     background-color: rgba(255, 255, 255, 0.16);
 }
 
-/* Ticket-Stub Card (Malaka Membership Card Anatomy) */
+/* Step Cards */
 .malaka-ticket {
     position: relative;
     background-color: #F5F5F5;
@@ -231,7 +231,7 @@ html.dark .malaka-ticket-dashes {
     border-top-color: #333333;
 }
 
-/* Clean Architectural Room Photo Frame */
+/* Room Photo Frame */
 .malaka-room-frame {
     position: relative;
     border-radius: 12px;
@@ -285,7 +285,7 @@ html.dark .malaka-filter-field::after {
     transform: scaleX(1);
 }
 
-/* Light-Mode Editorial Hero Backdrop (Warm Ivory & Soft UI Gold Glow) */
+/* Hero Background */
 .malaka-hero-bg {
     background:
         radial-gradient(ellipse 75% 55% at 50% 0%, rgba(242, 194, 0, 0.18), transparent 68%),
@@ -343,7 +343,7 @@ html.dark .malaka-faq-item {
     transform: rotate(45deg);
 }
 
-/* ==================== CIRCULAR REVEAL VIEW TRANSITIONS ==================== */
+/* Theme View Transitions */
 
 html.theme-transitioning *,
 html.theme-transitioning *::before,
@@ -403,7 +403,7 @@ html.dark #theme-toggle-btn .icon-moon {
     transform: rotate(0deg) scale(1);
 }
 
-/* ==================== DARK MODE TOKEN MAPPING ==================== */
+/* Dark Mode Overrides */
 
 html.dark .bg-canvas,
 html.dark .bg-canvas\/40,
@@ -517,7 +517,7 @@ html.dark .peer:checked ~ .peer-checked\:bg-ink {
     color: #0A0A0A;
 }
 
-/* UI Yellow CTA buttons (replaces Malaka Red for Universitas Indonesia identity) */
+/* Primary Yellow Accent */
 .bg-malaka-red {
     background-color: #F2C200 !important;
     color: #0A0A0A !important;

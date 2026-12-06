@@ -66,10 +66,8 @@
 <body class="bg-canvas text-ink min-h-screen flex flex-col pb-20 md:pb-0 selection:bg-ui-yellow selection:text-ink"
       hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 
-    <!-- Malaka-Style Header with Hanging Bookmark Ribbon -->
     <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-stone-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4 relative">
-            <!-- Left: Hanging Bookmark Ribbon Logo -->
             <a href="{% url 'home' %}" class="flex items-center gap-3 group shrink-0 relative z-20 self-start" aria-label="NestMate UI Home">
                 <div class="malaka-ribbon w-[56px] h-[78px] sm:w-[68px] sm:h-[96px] flex flex-col items-center justify-start pt-3 sm:pt-3.5 shrink-0">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 6 30 27" fill="none" class="w-10 h-10 sm:w-12 sm:h-12">
@@ -87,7 +85,6 @@
                 </div>
             </a>
 
-            <!-- Center: Uppercase Dot-Separated Navigation (Desktop) -->
             <nav class="hidden lg:flex items-center gap-4 text-[12px] font-semibold uppercase tracking-[0.07em] absolute left-1/2 -translate-x-1/2">
                 {% if user.is_authenticated %}
                     {% if user.is_staff and not user.profile %}
@@ -120,9 +117,7 @@
                 {% endif %}
             </nav>
 
-            <!-- Right: Language Switcher + Glass Theme Toggle + Overlapping Pill CTAs -->
             <div class="flex items-center gap-2 sm:gap-2.5 z-20">
-                <!-- ID / EN Pill Switcher -->
                 <div class="inline-flex items-center rounded-full border border-stone-300 bg-white/70 dark:bg-white/[0.06] dark:border-white/15 p-0.5 text-[11px] font-bold" role="group" aria-label="Language switch">
                     <a href="{% url 'set_language' 'id' %}?next={{ request.get_full_path|urlencode }}"
                        class="px-2 py-0.5 rounded-full transition {% if lang != 'en' %}bg-malaka-red text-white{% else %}text-stone-500 hover:text-ink{% endif %}">
@@ -134,7 +129,6 @@
                     </a>
                 </div>
 
-                <!-- Circular Glass Theme Toggle -->
                 <button type="button"
                         id="theme-toggle-btn"
                         data-label-dark="{% bi 'Aktifkan Mode Gelap' 'Switch to Dark Mode' %}"
@@ -167,7 +161,6 @@
                         </button>
                     </form>
                 {% else %}
-                    <!-- Signature Malaka Overlapping Pill Buttons -->
                     <div class="inline-flex items-center">
                         <a href="{% url 'login' %}" class="malaka-pill relative z-20 -mr-3 px-4 sm:px-5 py-1.5 sm:py-2 bg-malaka-red text-white text-xs sm:text-[13px] font-semibold shadow-sm">
                             {% bi "Masuk" "Sign In" %}
@@ -201,19 +194,15 @@
         </div>
     {% endif %}
 
-    <!-- Optional Full-Bleed Hero Slot (used by homepage) -->
     {% block full_bleed %}{% endblock %}
 
-    <!-- Main Content -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12">
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Malaka-Style Editorial Footer with Oversized Watermark -->
     <footer class="hidden md:block border-t border-stone-200/80 bg-canvas pt-12 overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 lg:px-10">
             <div class="grid grid-cols-12 gap-8 pb-8">
-                <!-- Brand Column -->
                 <div class="col-span-4 flex flex-col justify-between min-h-[160px]">
                     <div class="flex items-center gap-3">
                         <img src="{% static 'matching/logo.svg' %}" alt="NestMate UI" class="w-9 h-9 rounded-lg">
@@ -227,7 +216,6 @@
                     </p>
                 </div>
 
-                <!-- Navigation Column -->
                 <div class="col-span-3 space-y-2.5 text-xs">
                     <p class="font-semibold text-ink text-[13px] mb-3">{% bi "Navigasi" "Navigation" %}</p>
                     <ul class="space-y-2 text-stone-500">
@@ -237,7 +225,6 @@
                     </ul>
                 </div>
 
-                <!-- Account Column -->
                 <div class="col-span-2 space-y-2.5 text-xs">
                     <p class="font-semibold text-ink text-[13px] mb-3">{% bi "Akun" "Account" %}</p>
                     <ul class="space-y-2 text-stone-500">
@@ -257,7 +244,6 @@
                     </ul>
                 </div>
 
-                <!-- Notice Column -->
                 <div class="col-span-3 space-y-2.5 text-xs">
                     <p class="font-semibold text-ink text-[13px] mb-3">{% bi "Informasi Asrama" "Dormitory Notice" %}</p>
                     <p class="text-stone-500 leading-relaxed">
@@ -266,7 +252,6 @@
                 </div>
             </div>
 
-            <!-- Massive Oversized Editorial Serif Watermark -->
             <div class="text-center pt-2 -mb-3 sm:-mb-5">
                 <span class="malaka-watermark block font-normal">NestMate</span>
             </div>
