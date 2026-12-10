@@ -285,16 +285,20 @@ html.dark .malaka-filter-field::after {
     transform: scaleX(1);
 }
 
-/* Hero Background */
+/* Hero Background (ambient dual spotlight gradient inspired by tehchouse.com) */
 .malaka-hero-bg {
     background:
-        radial-gradient(ellipse 75% 55% at 50% 0%, rgba(242, 194, 0, 0.18), transparent 68%),
-        linear-gradient(180deg, #F8F3E1 0%, #FAF8F1 55%, #FCFCFC 100%);
+        radial-gradient(ellipse 48% 82% at 20% 0%, rgba(40, 154, 204, 0.30), rgba(40, 154, 204, 0.08) 48%, transparent 76%),
+        radial-gradient(ellipse 60% 45% at 55% 108%, rgba(229, 100, 45, 0.18), transparent 68%),
+        radial-gradient(ellipse 55% 55% at 95% 100%, rgba(242, 194, 0, 0.12), transparent 70%),
+        #FCFCFC;
 }
 
 html.dark .malaka-hero-bg {
     background:
-        radial-gradient(ellipse 75% 50% at 50% 0%, rgba(242, 194, 0, 0.08), transparent 68%),
+        radial-gradient(ellipse 48% 82% at 20% 0%, rgba(40, 154, 204, 0.44), rgba(40, 154, 204, 0.14) 48%, transparent 76%),
+        radial-gradient(ellipse 60% 45% at 55% 108%, rgba(229, 100, 45, 0.24), transparent 68%),
+        radial-gradient(ellipse 55% 55% at 95% 100%, rgba(229, 100, 29, 0.12), transparent 70%),
         #101010;
 }
 

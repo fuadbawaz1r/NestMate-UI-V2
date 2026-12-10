@@ -20,7 +20,6 @@ from .cas import (
 from .forms import (
     FlexibleLoginForm,
     RoomTypeQuotaForm,
-    StudentRegistrationForm,
     SurveyForm,
 )
 from .i18n import LANG_SESSION_KEY, SUPPORTED_LANGUAGES, normalize_lang
@@ -79,24 +78,6 @@ def home_view(request):
                 return redirect('feed')
             return redirect('status_page')
     return render(request, 'matching/home.html', {'room_types': room_types})
-
-
-def register_view(request):
-    if request.user.is_authenticated:
-        return redirect('home')
-    if request.method == 'POST':
-        form = StudentRegistrationForm(request.POST)
-        if form.is_valid():
-            user, _profile = form.save()
-            login(request, user)
-            messages.success(
-                request,
-                'Akun berhasil dibuat! Lengkapi survey gaya hidup untuk mulai mencari teman sekamar.',
-            )
-            return redirect('survey')
-    else:
-        form = StudentRegistrationForm()
-    return render(request, 'registration/register.html', {'form': form})
 
 
 def _safe_next_url(request, candidate_url):

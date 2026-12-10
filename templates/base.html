@@ -55,7 +55,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="{% static 'matching/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'matching/theme.css' %}?v=2">
     <script defer src="{% static 'matching/theme.js' %}"></script>
     <style>
         .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -161,14 +161,9 @@
                         </button>
                     </form>
                 {% else %}
-                    <div class="inline-flex items-center">
-                        <a href="{% url 'login' %}" class="malaka-pill relative z-20 -mr-3 px-4 sm:px-5 py-1.5 sm:py-2 bg-malaka-red text-white text-xs sm:text-[13px] font-semibold shadow-sm">
-                            {% bi "Masuk" "Sign In" %}
-                        </a>
-                        <a href="{% url 'register' %}" class="malaka-pill relative z-10 pl-6 sm:pl-7 pr-4 sm:pr-5 py-1.5 sm:py-2 border border-stone-300 dark:border-white/25 bg-canvas/80 text-ink text-xs sm:text-[13px] font-medium hover:border-ink">
-                            {% bi "Daftar" "Register" %}
-                        </a>
-                    </div>
+                    <a href="{% url 'login' %}" class="malaka-pill px-4 sm:px-5 py-1.5 sm:py-2 bg-malaka-red text-white text-xs sm:text-[13px] font-semibold shadow-sm">
+                        {% bi "Masuk" "Sign In" %}
+                    </a>
                 {% endif %}
             </div>
         </div>
@@ -239,7 +234,6 @@
                             {% endif %}
                         {% else %}
                             <li><a href="{% url 'login' %}" class="hover:text-ink transition">{% bi "Masuk SSO UI" "Sign In SSO UI" %}</a></li>
-                            <li><a href="{% url 'register' %}" class="hover:text-ink transition">{% bi "Daftar Akun" "Register" %}</a></li>
                         {% endif %}
                     </ul>
                 </div>

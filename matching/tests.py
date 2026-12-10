@@ -280,35 +280,27 @@ class MatchingServiceAndFlowTests(TestCase):
         with self.assertRaises(ValidationError):
             cancel_pair(pair.id, actor_student=s1)
 
-    def test_end_to_end_http_registration_survey_feed_privacy_and_csv(self):
+    def test_end_to_end_http_sso_survey_feed_privacy_and_csv(self):
         client = Client()
-        # Reject non-@ui.ac.id email
-        resp_bad = client.post(reverse('register'), {
-            'full_name': 'Edo Wijaya',
-            'nickname': 'Edo',
-            'email': 'edo@gmail.com',
-            'npm': '2406999001',
-            'gender': 'M',
-            'faculty': 'FT',
-            'angkatan': 2025,
-            'password1': 'pass1234',
-            'password2': 'pass1234',
-        })
-        self.assertEqual(resp_bad.status_code, 200)
-        self.assertFalse(User.objects.filter(username='2406999001').exists())
+        # Local @ui.ac.id registration route is removed (SSO only)
+        self.assertEqual(client.get('/register/').status_code, 404)
 
-        # Valid @ui.ac.id registration -> redirects to survey
-        resp_ok = client.post(reverse('register'), {
-            'full_name': 'Edo Wijaya',
-            'nickname': 'Edo',
-            'email': 'edo@ui.ac.id',
-            'npm': '2406999001',
-            'gender': 'M',
-            'faculty': 'FT',
-            'angkatan': 2025,
-            'password1': 'pass1234',
-            'password2': 'pass1234',
-        })
+        # Authenticate via SSO UI CAS callback -> redirects to survey
+        xml_ok = """<cas:serviceResponse xmlns:cas='http://www.yale.edu/tp/cas'>
+            <cas:authenticationSuccess>
+                <cas:user>edo.wijaya</cas:user>
+                <cas:attributes>
+                    <cas:nama>Edo Wijaya</cas:nama>
+                    <cas:npm>2406999001</cas:npm>
+                    <cas:fakultas>Teknik</cas:fakultas>
+                </cas:attributes>
+            </cas:authenticationSuccess>
+        </cas:serviceResponse>"""
+        mock_ok = MagicMock()
+        mock_ok.text = xml_ok
+        mock_ok.raise_for_status.return_value = None
+        with patch('matching.cas.requests.get', return_value=mock_ok):
+            resp_ok = client.get(reverse('sso_callback') + '?ticket=ST-EDO-001')
         self.assertRedirects(resp_ok, reverse('survey'))
 
         # Create another looking male student with full identity to verify privacy in feed
@@ -444,7 +436,7 @@ class MatchingServiceAndFlowTests(TestCase):
         self.assertIsNotNone(finders.find('matching/theme.js'))
 
         client = Client()
-        for url_name in ('home', 'login', 'register'):
+        for url_name in ('home', 'login'):
             html = client.get(reverse(url_name)).content.decode('utf-8')
             self.assertIn('id="theme-toggle-btn"', html)
             self.assertIn('matching/theme.css', html)
@@ -702,7 +694,7 @@ class QualityRegressionTests(TestCase):
         for lang in ('id', 'en'):
             anon = Client()
             anon.get(reverse('set_language', args=[lang]))
-            for name in ('home', 'login', 'register'):
+            for name in ('home', 'login'):
                 self.assertEqual(anon.get(reverse(name)).status_code, 200, f'{name}/{lang}')
 
             student = Client()
@@ -854,3 +846,66 @@ class QualityRegressionTests(TestCase):
         self.assertIn('4,5 x 4,8 m (male), 2,5 x 3 m (female)', html_en)
         self.assertNotIn('(laki-laki)', html_en)
         self.assertNotIn('(perempuan)', html_en)
+
+
+class DemoNpcBehaviorTests(TestCase):
+    def setUp(self):
+        self.rt = RoomType.objects.create(
+            name='Standar AC',
+            price=1000000,
+            has_ac=True,
+            size_note='4,5 x 4,8 m',
+            total_rooms=4,
+            remaining_rooms=4,
+        )
+        self.student = make_student(
+            '2406900001',
+            'real.student@ui.ac.id',
+            first_name='Budi',
+            room_types=[self.rt],
+        )
+        npc_user = User.objects.create_user(
+            username='npc_m99',
+            email='npc99@ui.ac.id',
+            password='password123',
+            first_name='Reza',
+            last_name='NPC',
+        )
+        self.npc = StudentProfile.objects.create(
+            user=npc_user,
+            npm='2506999099',
+            nickname='Reza',
+            gender='M',
+            faculty='Fasilkom',
+            angkatan=2025,
+            budget_max=1000000,
+            status='looking',
+        )
+        self.npc.acceptable_types.set([self.rt])
+
+    @override_settings(DEMO_MODE=True)
+    def test_npc_auto_likes_back_and_auto_confirms_in_demo_mode(self):
+        res = record_swipe(self.student, self.npc, is_like=True)
+        self.assertTrue(res['matched'])
+        pair = res['pair']
+        self.assertIsNotNone(pair)
+        self.assertEqual(pair.status, 'matched')
+
+        confirmed_pair = propose_or_agree_pair(pair.id, self.student, room_type=self.rt)
+        self.assertEqual(confirmed_pair.status, 'confirmed')
+        self.assertTrue(confirmed_pair.agree_a)
+        self.assertTrue(confirmed_pair.agree_b)
+        self.rt.refresh_from_db()
+        self.assertEqual(self.rt.remaining_rooms, 3)
+
+    @override_settings(DEMO_MODE=True)
+    def test_npc_pass_does_not_match(self):
+        res = record_swipe(self.student, self.npc, is_like=False)
+        self.assertFalse(res['matched'])
+        self.assertIsNone(res['pair'])
+
+    @override_settings(DEMO_MODE=False)
+    def test_npc_does_not_auto_match_when_demo_mode_disabled(self):
+        res = record_swipe(self.student, self.npc, is_like=True)
+        self.assertFalse(res['matched'])
+        self.assertIsNone(res['pair'])

@@ -1,6 +1,7 @@
 from contextlib import contextmanager
 import threading
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import connection, transaction
 from django.db.models import F, Q
@@ -9,6 +10,13 @@ import networkx as nx
 from .models import RoommatePair, RoomType, StudentProfile, Swipe
 
 _SQLITE_WRITE_LOCK = threading.RLock()
+
+
+def is_demo_npc(student: StudentProfile | None) -> bool:
+    """Kembalikan True jika DEMO_MODE aktif dan mahasiswa merupakan akun NPC (`npc_*`)."""
+    if student is None or not getattr(settings, 'DEMO_MODE', False):
+        return False
+    return bool(student.user_id and student.user.username.startswith('npc_'))
 
 
 @contextmanager
@@ -196,6 +204,7 @@ def record_swipe(
     locked = {
         s.id: s
         for s in StudentProfile.objects.select_for_update()
+        .select_related('user')
         .prefetch_related('acceptable_types')
         .filter(id__in=ids)
     }
@@ -218,6 +227,12 @@ def record_swipe(
         return {'matched': False, 'pair': None, 'already_swiped': True}
 
     if is_like:
+        if is_demo_npc(target) and not is_demo_npc(actor):
+            Swipe.objects.get_or_create(
+                from_student=target,
+                to_student=actor,
+                defaults={'is_like': True},
+            )
         reciprocal = Swipe.objects.filter(
             from_student=target,
             to_student=actor,
@@ -281,7 +296,11 @@ def propose_or_agree_pair(
 ) -> RoommatePair:
     """Mahasiswa mengajukan tipe kamar atau menyetujui konfirmasi pasangan."""
     with _atomic_write():
-        pair = RoommatePair.objects.select_for_update().get(pk=pair_id)
+        pair = (
+            RoommatePair.objects.select_for_update()
+            .select_related('student_a__user', 'student_b__user')
+            .get(pk=pair_id)
+        )
         if pair.status != 'matched':
             raise ValidationError("Pasangan ini tidak berada pada status matched.")
         if student.id not in (pair.student_a_id, pair.student_b_id):
@@ -303,8 +322,12 @@ def propose_or_agree_pair(
 
         if student.id == pair.student_a_id:
             pair.agree_a = True
+            if is_demo_npc(pair.student_b) and not is_demo_npc(pair.student_a):
+                pair.agree_b = True
         else:
             pair.agree_b = True
+            if is_demo_npc(pair.student_a) and not is_demo_npc(pair.student_b):
+                pair.agree_a = True
 
         pair.save(update_fields=['room_type', 'agree_a', 'agree_b'])
 

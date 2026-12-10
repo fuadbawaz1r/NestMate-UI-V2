@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: nestmate-ui
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn nestmate.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: AUTO_SEED_DEMO
+        value: "true"
+      - key: DATABASE_URL
+        sync: false

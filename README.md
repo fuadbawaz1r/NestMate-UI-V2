@@ -4,7 +4,7 @@ Aplikasi web berbasis Django untuk membantu mahasiswa Asrama Universitas Indones
 
 ## Fitur Utama
 
-- **Autentikasi Mahasiswa**: Mendukung SSO UI (CAS) serta registrasi/login akun `@ui.ac.id`.
+- **Autentikasi Mahasiswa**: Mendukung SSO UI (CAS).
 - **Survey Gaya Hidup**: Pengisian preferensi jam tidur, kebersihan, toleransi kebisingan, frekuensi tamu, minat, budget, dan kategori kamar.
 - **Rekomendasi & Mutual Match**: Filter sesama gender dan kecocokan budget/kamar dengan skor kompatibilitas; identitas lengkap terbuka setelah saling *Like*.
 - **Reservasi Kuota & Waitlist**: Konfirmasi kategori kamar oleh kedua belah pihak dengan pembaruan kuota otomatis dan antrean *waitlist* FIFO.

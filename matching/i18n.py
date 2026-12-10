@@ -52,8 +52,6 @@ import re  # noqa: E402
 
 _TEXT_MAP_EN = {
     # views / flash
-    'Akun berhasil dibuat! Lengkapi survey gaya hidup untuk mulai mencari teman sekamar.':
-        'Account created! Complete the lifestyle survey to start finding a roommate.',
     'SSO UI sedang dinonaktifkan sementara. Silakan masuk menggunakan akun @ui.ac.id.':
         'SSO UI is temporarily unavailable. Please sign in with your @ui.ac.id account.',
     'SSO UI tidak aktif.': 'SSO UI is not active.',
@@ -106,14 +104,9 @@ _TEXT_MAP_EN = {
     'Nomor kamar hanya dapat diisi untuk pasangan berstatus confirmed.':
         'Room numbers can only be set for pairs in confirmed status.',
     # forms
-    'Registrasi wajib menggunakan email resmi berakhiran @ui.ac.id.':
-        'Registration requires an official email ending in @ui.ac.id.',
-    'Email @ui.ac.id ini sudah terdaftar.': 'This @ui.ac.id email is already registered.',
     'NPM harus berupa angka minimal 8 digit.': 'NPM must be numeric with at least 8 digits.',
-    'NPM ini sudah terdaftar.': 'This NPM is already registered.',
     'NPM ini sudah terdaftar pada akun lain.': 'This NPM is registered to another account.',
     'NPM wajib diisi sebelum mulai mencari roommate.': 'NPM is required before looking for a roommate.',
-    'Konfirmasi kata sandi tidak cocok.': 'Password confirmation does not match.',
     'Username/Email/NPM atau kata sandi salah.': 'Incorrect username/email/NPM or password.',
     'Akun ini tidak aktif.': 'This account is inactive.',
     'Pilih minimal 1 kategori kamar yang kamu terima.': 'Select at least 1 room category you accept.',
